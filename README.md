@@ -70,6 +70,7 @@ Text-first delivery validates the domain before image, audio, music, and video e
 
 - [Architecture RFC](docs/architecture/architecture-rfc.md)
 - [System overview](docs/architecture/system-overview.md)
+- [Architecture diagrams](docs/architecture/diagrams.md)
 - [Go / Python boundary](docs/architecture/go-python-boundary.md)
 - [Agent Engine design](docs/architecture/agent-engine-design.md)
 - [Workflow Engine design](docs/architecture/workflow-engine-design.md)
