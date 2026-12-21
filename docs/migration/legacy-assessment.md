@@ -1,41 +1,50 @@
 # Legacy Repository Assessment
 
-Source: https://github.com/Sakuya1998/ai-content-platform
+## Audited source snapshot
 
-This is a historical assessment snapshot, not a statement about the current default branch. Re-run checks against a pinned commit before migrating code.
+- Repository: https://github.com/Sakuya1998/ai-content-platform
+- Audited ref: `main`
+- Pinned commit: `8689bf262d59c743753af14175e40df5623dc258`
+- Commit date: 2026-10-29
+- Complete tree: 623 blobs (189 Go control files, 242 Python runtime files, 43 migration assets; 52 Go test files and 114 Python test files).
 
-## Previously observed architecture
+The audit is recorded in [M0.2 Audit Report](m0.2-audit-report.md). This is source inspection, not a claim that the legacy project builds: Go tests, Python compile/lint/tests and container builds were not executed in a local checkout.
 
-- Go application under apps/control.
-- Python runtime under apps/runtime/agent_runtime.
-- SQL migrations under infra/migrations/migrations.
-- RocketMQ reliability patterns including Inbox/Outbox, leases, heartbeat, and fencing.
-- Prompt versioning/governance with schema validation and content hashes.
-- LangChain model integrations and LangGraph workflows.
-- Novel/content workflows were mostly deterministic graph/pipeline implementations, not a general autonomous Agent harness.
-- Python project declared Python >=3.14 and LangGraph/LangChain dependencies; Deep Agents was absent in the inspected snapshot.
+## Executive assessment
 
-## Previously observed risks
+Do not wholesale migrate. Keep the legacy repository as a read-only reference. Selectively reuse proven Go modular-monolith patterns, messaging reliability patterns, prompt governance, provider capability validation and artifact integrity mechanics after tests and security review.
 
-- Multiple Python modules appeared to contain invalid except syntax.
-- Imports referenced a memory access package absent from the inspected tree.
-- Root CI/scripts appeared inconsistent with project and lockfile locations.
-- A dedicated Python runtime Dockerfile was not evident.
-- Readiness checks may not have validated all required dependencies.
-- Embedding dimension assumptions appeared fixed in memory paths.
-- Checkpoint identity appeared coupled to project/workflow context and needed explicit Agent Session scope.
-- Scheduler/reliability responsibilities were split across Go and Python.
+Rebuild the Python Agent Engine boundary, Go-owned Job lifecycle, checkpoint/session identity, Memory/Workspace interfaces, Creative domain and CI/deployment toolchain.
 
-These findings must be verified against a commit SHA; do not copy defects into the new repository.
+## Verified blockers at the pinned SHA
 
-## Reuse candidates after revalidation
+1. Python `execution/worker.py` contains invalid exception-handler syntax.
+2. Multiple novel modules import `workflows/novel/memory/*`, but the complete pinned tree contains no such package.
+3. CI runs root-level uv commands although the Python project and lockfile live under `apps/runtime/`; CI references a runtime Dockerfile that is absent from the pinned tree.
+4. Deployment validation references root Docker/Compose paths that do not match tracked `infra/docker/` files.
+5. Runtime `/readyz` skips DB/object-storage checks when clients are not configured.
+6. Python owns lease/heartbeat/retry/cancel/finalize behavior, conflicting with the target rule that Go owns business Job scheduling and lifecycle.
+7. Checkpoint persistence needs an explicit Agent Session identity and fencing contract.
+8. Legacy novel/content graphs are deterministic workflow graphs, not the target general-purpose Deep Agent harness.
 
-Go API/auth/domain patterns; RocketMQ Outbox/Inbox/lease/fencing patterns; prompt governance/version pinning; provider abstraction and usage/cost tracking; migration conventions and observability.
+## Reuse candidates
 
-## Redesign candidates
+- Go module composition, HTTP/API and repository patterns (after auth/tenant review).
+- Outbox/Inbox, RocketMQ integration, idempotency and event projection concepts.
+- Lease/heartbeat/fencing semantics as Go-owned behavior and conformance tests.
+- Prompt versioning, canonical hashes, JSON Schema validation and frozen versions.
+- Provider capability validation, immutable execution snapshots, artifact SHA-256 and S3 key scoping.
+- LangGraph checkpoint adapter concepts, after redesigning identity and ownership.
 
-Python packaging/runtime layout; workflow orchestration ownership; memory scope and embedding metadata; checkpoint identity; CI/CD, Dockerfiles, dev scripts, readiness.
+## Redesign / retire
 
-## Next step
+- Retire Python DurableWorker as platform scheduler.
+- Rebuild Python Agent Engine as Deep Agents + LangGraph runtime only.
+- Rebuild novel memory and project knowledge through provenance-aware Go Memory/Retrieval APIs.
+- Do not migrate old SQL migration chain as the new schema baseline.
+- Rebuild CI, Dockerfiles, Compose and deployment checks.
+- Treat old media/video workflows as deferred modality adapters, not Creative Core.
 
-Pin legacy SHA; run Go tests/vet and Python compile/lint/type/test; inspect migrations, APIs, contracts, and deployment config; produce file-level migration matrix with dependencies, tests, license, and decision.
+## Decision
+
+M0.2 repository-level audit is complete. Local execution validation, file-level Go/API/schema mapping, security/dependency/license review remain gates before code migration. See the detailed report for evidence, component decisions and sequencing.
