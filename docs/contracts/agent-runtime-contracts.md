@@ -1,23 +1,38 @@
 # Agent Runtime Contracts
 
+Status: **M0.3 frozen baseline**. See the normative contracts:
+- [Agent Execution v1](agent-execution-v1.md)
+- [Agent Session and Checkpoint v1](agent-session-checkpoint-v1.md)
+- [Workflow and Job v1](workflow-job-contract-v1.md)
+- [Tool, Workspace and Memory v1](tool-workspace-memory-v1.md)
+- [Cross-Service Contract Versioning](contract-versioning.md)
+
+## Boundary
+
+Go owns business authorization, Workflow/Job state, scheduling, leases, heartbeat, fencing, retry, cancellation, deadline, ProviderTask lifecycle, Artifact metadata and durable Memory/Workspace policy. Python owns Deep Agents/LangGraph execution internals and checkpoint payloads only.
+
 ## Execution request
 
-Versioned request includes execution/message IDs; tenant/workspace/project; workflow_run/work_item/job; agent assignment and pinned definition version; agent_session and optional checkpoint reference; task/objective/input references/output contract; resolved Role/Skill/Tool grants and prompt version; memory/workspace scope; model policy and token/cost/step/deadline limits; idempotency/correlation IDs; fencing token.
-
-Never include provider secrets. Large files are references, not embedded payloads.
+Go sends an immutable, version-pinned `agent.execution.requested.v1` command. It contains execution/job/session identities, current fencing token, deadline, objective, input references, output schema, resolved Role/Skill/Tool/Prompt/Model policy manifest, scoped Memory/Workspace references and resource budgets. Large files are references. Provider secrets are never included.
 
 ## Runtime events
 
-Agent Engine emits started, progress, input-required, artifact-proposed, succeeded, failed, and cancelled events. Include execution identifiers, event sequence, timestamp, trace context, and fencing token. Artifact proposals include content or authorized content reference, schema version, checksum, and provenance.
+Python emits started, progressed, input_required, artifact_proposed, succeeded, failed and cancelled events. State-changing events carry execution/job/fencing/session identity and sequence. Go validates current lease, fencing, aggregate version and resource scope before applying business transitions.
 
-## Human interrupt
+An Artifact proposal is not a persisted Artifact until Go validates and records it. Progress events do not directly change Job status.
 
-Python checkpoints and emits input-required with an opaque scoped expiring resume reference. Go records business waiting state and presents the question. User response is stored by Go; resume command restarts graph. Resume reference is not an authorization substitute.
+## Human interrupt and resume
+
+Python checkpoints and emits input_required with an opaque, scoped, expiring resume_ref. Go records InputRequest and waiting business state. User response is validated and persisted by Go; Go then issues a resume command for the same Agent Session with expected session revision and input submission ID. A resume_ref is not an authorization credential.
 
 ## Error taxonomy
 
-Validation, permission, budget, deadline, cancellation, provider, tool, model, checkpoint, transient infrastructure, internal. Include stable diagnostic code and retryable flag. Never expose stack traces/secrets to users.
+Validation, permission, budget, deadline, cancellation, provider, tool, model, checkpoint, transient infrastructure, internal. Include stable diagnostic code and retryable flag. Never expose stack traces or secrets to users.
 
 ## Streaming
 
 Tokens/progress are ephemeral signals. Persist meaningful milestones and final outputs. Client disconnect does not implicitly cancel durable work.
+
+## Idempotency
+
+MQ delivery is at-least-once. Transport dedupe uses message_id; logical execution dedupe uses execution_id; tool/provider side effects require domain idempotency keys. Technical retry keeps logical execution and Agent Session identity while Go issues a new lease/fencing token. Creative regeneration creates a new Generation Attempt and a new Agent Session by default.

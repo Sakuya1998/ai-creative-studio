@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-creative-studio.local/contracts/agent.execution.event.v1.schema.json",
+  "title": "Agent Execution Event v1",
+  "allOf": [
+    {"$ref": "common-envelope.v1.schema.json"},
+    {
+      "type": "object",
+      "properties": {
+        "message_type": {
+          "enum": [
+            "agent.execution.started",
+            "agent.execution.progressed",
+            "agent.execution.input_required",
+            "agent.execution.artifact_proposed",
+            "agent.execution.succeeded",
+            "agent.execution.failed",
+            "agent.execution.cancelled"
+          ]
+        },
+        "payload": {
+          "type": "object",
+          "required": ["execution_id", "job_id", "job_attempt", "fencing_token", "agent_session_id", "session_revision", "event_sequence"],
+          "properties": {
+            "execution_id": {"type": "string", "format": "uuid"},
+            "job_id": {"type": "string", "format": "uuid"},
+            "job_attempt": {"type": "integer", "minimum": 1},
+            "lease_id": {"type": "string", "format": "uuid"},
+            "fencing_token": {"type": "integer", "minimum": 1},
+            "agent_session_id": {"type": "string", "format": "uuid"},
+            "session_revision": {"type": "integer", "minimum": 1},
+            "event_sequence": {"type": "integer", "minimum": 1},
+            "occurred_at": {"type": "string", "format": "date-time"},
+            "stage": {"type": "string"},
+            "message": {"type": "string"},
+            "progress_percent": {"type": "number", "minimum": 0, "maximum": 100},
+            "resume_ref": {"type": "string"},
+            "expires_at": {"type": "string", "format": "date-time"},
+            "question": {"type": "string"},
+            "input_schema": {"type": "object"},
+            "proposal_id": {"type": "string", "format": "uuid"},
+            "artifact_kind": {"type": "string"},
+            "content_ref": {"type": "object"},
+            "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+            "schema_version": {"type": "integer", "minimum": 1},
+            "provenance": {"type": "object"},
+            "result_ref": {"type": "object"},
+            "usage": {"type": "object"},
+            "finished_at": {"type": "string", "format": "date-time"},
+            "error": {"type": "object"},
+            "reason": {"type": "string"}
+          },
+          "additionalProperties": true
+        }
+      },
+      "required": ["message_type", "payload"]
+    }
+  ]
+}

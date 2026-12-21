@@ -1,37 +1,53 @@
 # RocketMQ Event and Command Contracts
 
+Status: **M0.3 frozen baseline**. Normative execution schemas are in [Agent Execution v1](agent-execution-v1.md); versioning and rollout rules are in [Contract Versioning](contract-versioning.md).
+
 ## Envelope
 
-Every message has message_id, message_type, schema_version, occurred_at, producer, tenant_id/workspace_id when applicable, correlation_id, causation_id, aggregate_type/id, payload, and trace_context.
+Every message has:
+- `message_id` (UUID), `message_type`, integer `schema_version`
+- `occurred_at` (RFC3339 UTC), `producer`
+- `tenant_id`, `workspace_id` when applicable
+- `correlation_id`, `causation_id`
+- `aggregate: {type, id, version}`
+- `trace_context` (W3C traceparent when available)
+- `payload`
 
-Execution messages additionally carry workflow_run_id, work_item_id, job_id, agent_assignment_id, agent_definition_version_id, agent_session_id, deadline, attempt, and fencing_token as applicable.
+Execution-specific payloads carry execution_id, workflow_run_id, work_item_id, job_id, job_attempt, lease_id, fencing_token, agent_assignment_id, agent_definition_version_id, agent_session_id and generation_attempt_id as applicable.
 
 ## Initial commands
 
-- agent.execution.requested.v1
-- agent.execution.cancelled.v1
-- agent.execution.resume_requested.v1
-- provider.task.submit_requested.v1
-- provider.task.cancel_requested.v1
+| Message type | Producer -> consumer | Purpose |
+|---|---|---|
+| `agent.execution.requested.v1` | Go -> Python | Start/resume bounded Agent execution |
+| `agent.execution.cancelled.v1` | Go -> Python | Stop execution cooperatively |
+| `agent.execution.resume_requested.v1` | Go -> Python | Resume after Go persisted user input/review |
+| `provider.task.submit_requested.v1` | Go -> provider worker | Submit governed provider task |
+| `provider.task.cancel_requested.v1` | Go -> provider worker | Cancel provider task |
 
 ## Initial events
 
-- agent.execution.started.v1
-- agent.execution.progressed.v1
-- agent.execution.input_required.v1
-- agent.execution.artifact_proposed.v1
-- agent.execution.succeeded.v1
-- agent.execution.failed.v1
-- agent.execution.cancelled.v1
-- provider.task.accepted.v1
-- provider.task.progressed.v1
-- provider.task.completed.v1
-- provider.task.failed.v1
+| Message type | Producer -> consumer | Purpose |
+|---|---|---|
+| `agent.execution.started.v1` | Python -> Go | Execution started |
+| `agent.execution.progressed.v1` | Python -> Go | Progress signal |
+| `agent.execution.input_required.v1` | Python -> Go | Interrupt requiring user input |
+| `agent.execution.artifact_proposed.v1` | Python -> Go | Candidate output proposal |
+| `agent.execution.succeeded.v1` | Python -> Go | Agent computation completed |
+| `agent.execution.failed.v1` | Python -> Go | Agent computation failed |
+| `agent.execution.cancelled.v1` | Python -> Go | Cancellation acknowledged |
+| `provider.task.accepted.v1` | Provider worker -> Go | Provider accepted submission |
+| `provider.task.progressed.v1` | Provider worker -> Go | Provider task progress |
+| `provider.task.completed.v1` | Provider worker -> Go | Provider task completed |
+| `provider.task.failed.v1` | Provider worker -> Go | Provider task failed |
 
-## Delivery
+## Delivery and ordering
 
-Assume at-least-once. Consumers persist message_id or domain idempotency key before side effects. Acknowledge only after durable processing. Poison messages use dead-letter handling with alert/replay controls. Ordering is only within documented aggregate/message group.
-
-## Fencing and compatibility
-
-State-changing Agent events include job_id and fencing_token. Go validates current lease; stale events may be retained for diagnostics but cannot mutate accepted state. Never silently change published schema meaning. Add optional fields compatibly; breaking changes get new versions. Do not put secrets or unrestricted file URLs in messages.
+- Assume at-least-once delivery.
+- Inbox dedupe uses message_id; domain side effects also require domain idempotency keys.
+- Acknowledge only after durable processing.
+- Poison messages use dead-letter handling with alert/replay controls.
+- Ordering is guaranteed only within a documented aggregate/message group; consumers validate aggregate version and event sequence.
+- Stale fencing-token events may be retained for diagnostics but cannot mutate accepted business state.
+- Do not put secrets, provider credentials or unrestricted file URLs in messages.
+- Schema changes follow [Contract Versioning](contract-versioning.md).

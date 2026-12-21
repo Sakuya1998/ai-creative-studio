@@ -2,9 +2,25 @@
 
 ## M0 — Architecture Foundation
 
-Deliver RFC, diagrams, ownership boundaries, domain model, logical schema, message/runtime contracts, ADRs, standards, and verified legacy migration plan.
+### M0.1 — Product and architecture baseline
 
-Exit: major ownership/lifecycle ambiguities resolved; contracts reviewable; open questions tracked.
+Deliver product scope, system architecture, domain model, logical schema, architecture diagrams and initial ADRs.
+
+### M0.2 — Legacy repository audit
+
+Pin the legacy source SHA, inventory Go/Python/SQL/deployment assets, identify defects and ownership conflicts, and produce a component-level migration matrix.
+
+Status: source-tree audit documented. Local test/build, API/schema mapping and security/license validation remain pre-migration gates. See [M0.2 audit report](../migration/m0.2-audit-report.md).
+
+### M0.3 — Contract freeze
+
+Freeze Agent Execution, Agent Session/Checkpoint, Workflow/Job, Tool/Workspace/Memory and cross-service versioning contracts.
+
+Status: normative v1 documents committed. Shared JSON Schema fixtures, language-specific validators and executable compatibility tests are implementation tasks before service integration.
+
+### M0 exit criteria
+
+Major ownership/lifecycle ambiguities resolved; contracts reviewable and versioned; migration risks and open validation gates tracked. M0 does not imply production code is implemented.
 
 ## M1 — Platform Foundation
 

@@ -1,0 +1,23 @@
+{
+  "message_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5d01",
+  "message_type": "agent.execution.progressed",
+  "schema_version": 1,
+  "occurred_at": "2026-12-21T10:02:00Z",
+  "producer": "python.agent-engine",
+  "tenant_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c02",
+  "workspace_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c03",
+  "correlation_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c04",
+  "aggregate": {"type": "job", "id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c05", "version": 1},
+  "payload": {
+    "execution_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c06",
+    "job_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c05",
+    "job_attempt": 1,
+    "lease_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c09",
+    "fencing_token": 1,
+    "agent_session_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c13",
+    "session_revision": 1,
+    "event_sequence": 2,
+    "stage": "drafting",
+    "message": "Drafting the scene."
+  }
+}

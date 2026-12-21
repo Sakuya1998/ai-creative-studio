@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-creative-studio.local/contracts/common-envelope.v1.schema.json",
+  "title": "Common Message Envelope v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["message_id", "message_type", "schema_version", "occurred_at", "producer", "correlation_id", "aggregate", "payload"],
+  "properties": {
+    "message_id": {"type": "string", "format": "uuid"},
+    "message_type": {"type": "string", "minLength": 3},
+    "schema_version": {"type": "integer", "const": 1},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "producer": {"type": "string", "minLength": 1},
+    "tenant_id": {"type": "string", "format": "uuid"},
+    "workspace_id": {"type": "string", "format": "uuid"},
+    "correlation_id": {"type": "string", "format": "uuid"},
+    "causation_id": {"type": "string", "format": "uuid"},
+    "aggregate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "id", "version"],
+      "properties": {
+        "type": {"type": "string", "minLength": 1},
+        "id": {"type": "string", "format": "uuid"},
+        "version": {"type": "integer", "minimum": 1}
+      }
+    },
+    "trace_context": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {"traceparent": {"type": "string"}}
+    },
+    "payload": {"type": "object"}
+  }
+}

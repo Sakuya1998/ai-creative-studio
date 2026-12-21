@@ -82,8 +82,9 @@ Text-first delivery validates the domain before image, audio, music, and video e
 - [Adaptation domain](docs/domain/adaptation-domain.md)
 - [Database overview](docs/database/schema-overview.md)
 - [Data ownership](docs/database/data-ownership.md)
-- [Event contracts](docs/contracts/event-contracts.md)
-- [Agent Runtime contracts](docs/contracts/agent-runtime-contracts.md)
+- [Contract index](docs/contracts/README.md)
+- [M0.3 Contract Freeze](docs/contracts/m0.3-contract-freeze.md)
+- [M0.2 Audit Report](docs/migration/m0.2-audit-report.md)
 - [Legacy assessment](docs/migration/legacy-assessment.md)
 - [Migration plan](docs/migration/migration-plan.md)
 - [Development standards](docs/development/engineering-standards.md)
@@ -94,7 +95,7 @@ Text-first delivery validates the domain before image, audio, music, and video e
 
 | Milestone | Scope | Status |
 |---|---|---|
-| M0 | Architecture baseline and decisions | In progress |
+| M0 | Architecture baseline, legacy audit and contract freeze | In progress — M0.2 source audit and M0.3 contract baseline documented; local execution validation remains |
 | M1 | Platform foundation | Not started |
 | M2 | Creative core | Not started |
 | M3 | Agent Engine | Not started |

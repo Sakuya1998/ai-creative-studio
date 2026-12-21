@@ -1,12 +1,12 @@
 # Architecture Decision Records
 
-ADRs record context, alternatives, decision, consequences, and status. Initial records establish a proposed baseline, not immutable policy. Mark Accepted only after review and validation.
+ADRs record context, alternatives, decision, consequences, and status. Proposed records are not binding until accepted. Accepted decisions may be revisited when evidence invalidates assumptions.
 
 | ADR | Decision | Status |
 |---|---|---|
 | 0001 | Go Control Plane + Python Agent Engine | Proposed |
 | 0002 | Deep Agents, LangGraph, LangChain layering | Proposed |
-| 0003 | Business Workflow vs Agent Graph | Proposed |
+| 0003 | Business Workflow vs Agent Graph | **Accepted — M0.3 boundary** |
 | 0004 | RocketMQ asynchronous messaging | Proposed |
 | 0005 | PostgreSQL schema/role ownership | Proposed |
 | 0006 | S3-compatible object storage | Proposed |
@@ -17,4 +17,11 @@ ADRs record context, alternatives, decision, consequences, and status. Initial r
 | 0011 | Feedback and Generation Attempt lineage | Proposed |
 | 0012 | Source/Derived Work provenance | Proposed |
 
-Revisit decisions when evidence invalidates assumptions.
+M0.3 normative contracts:
+- Agent Execution v1
+- Agent Session and Checkpoint v1
+- Workflow and Job v1
+- Tool, Workspace and Memory v1
+- Cross-Service Contract Versioning
+
+Contract documentation establishes a baseline. Executable schemas, compatibility fixtures and integration tests remain required before production rollout.
