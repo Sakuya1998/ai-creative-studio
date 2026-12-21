@@ -1,6 +1,6 @@
 {
   "message_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5d01",
-  "message_type": "agent.execution.progressed",
+  "message_type": "agent.execution.progressed.v1",
   "schema_version": 1,
   "occurred_at": "2026-12-21T10:02:00Z",
   "producer": "python.agent-engine",

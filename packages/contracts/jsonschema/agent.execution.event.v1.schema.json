@@ -9,13 +9,13 @@
       "properties": {
         "message_type": {
           "enum": [
-            "agent.execution.started",
-            "agent.execution.progressed",
-            "agent.execution.input_required",
-            "agent.execution.artifact_proposed",
-            "agent.execution.succeeded",
-            "agent.execution.failed",
-            "agent.execution.cancelled"
+            "agent.execution.started.v1",
+            "agent.execution.progressed.v1",
+            "agent.execution.input_required.v1",
+            "agent.execution.artifact_proposed.v1",
+            "agent.execution.succeeded.v1",
+            "agent.execution.failed.v1",
+            "agent.execution.cancelled.v1"
           ]
         },
         "payload": {

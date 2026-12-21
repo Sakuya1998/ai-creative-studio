@@ -6,7 +6,7 @@ M0.3 baseline.
 
 ## Rules
 
-1. Every RocketMQ message has `message_type` and integer `schema_version`; the type suffix convention is `.v1`.
+1. Every RocketMQ message has `message_type` and integer `schema_version`; `message_type` includes the explicit major suffix, e.g. `agent.execution.requested.v1`, and `schema_version` is the machine-readable major version (1).
 2. HTTP internal APIs use `/internal/v1`; breaking changes use `/internal/v2`.
 3. Adding optional fields with safe defaults is backward compatible. Removing/renaming fields, changing meaning, tightening accepted values, or changing idempotency semantics is breaking.
 4. Consumers ignore unknown optional fields but reject unknown required semantics and unsupported major versions.
@@ -20,7 +20,7 @@ M0.3 baseline.
 ```json
 {
   "message_id": "uuid",
-  "message_type": "agent.execution.requested",
+  "message_type": "agent.execution.requested.v1",
   "schema_version": 1,
   "occurred_at": "RFC3339 UTC timestamp",
   "producer": "service-name",
@@ -44,4 +44,4 @@ M0.3 baseline.
 
 ## Contract test vectors
 
-Maintain language-neutral JSON fixtures under `contracts/fixtures/{event-type}/vN/`. Validate required fields, enums, formats, compatibility, unknown optional fields, invalid payload rejection and representative maximum payload size.
+Maintain language-neutral JSON fixtures under `packages/contracts/fixtures/{event-type}/vN/`. Validate required fields, enums, formats, compatibility, unknown optional fields, invalid payload rejection and representative maximum payload size.

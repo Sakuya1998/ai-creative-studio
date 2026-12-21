@@ -7,7 +7,7 @@
     {
       "type": "object",
       "properties": {
-        "message_type": {"const": "agent.execution.requested"},
+        "message_type": {"const": "agent.execution.requested.v1"},
         "payload": {
           "type": "object",
           "additionalProperties": false,
@@ -17,7 +17,7 @@
             "deadline_at", "agent_assignment_id", "agent_id",
             "agent_definition_version_id", "agent_session_id",
             "session_revision", "generation_attempt_id", "execution_mode",
-            "objective", "input_refs", "output_contract", "resolved_manifest",
+            "resume", "objective", "input_refs", "output_contract", "resolved_manifest",
             "limits", "idempotency_key"
           ],
           "properties": {

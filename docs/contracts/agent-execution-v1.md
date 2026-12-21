@@ -15,7 +15,7 @@ The command is an immutable execution snapshot. Large content is referenced, nev
 ```json
 {
   "message_id": "uuid",
-  "message_type": "agent.execution.requested",
+  "message_type": "agent.execution.requested.v1",
   "schema_version": 1,
   "occurred_at": "2026-12-21T10:00:00Z",
   "producer": "go.workflow",
@@ -75,6 +75,7 @@ Required semantics:
 - `generation_attempt_id` identifies a creative generation attempt. A deliberate creative redo creates a new ID.
 - `resolved_manifest` is immutable for this execution. Updating a Skill/Prompt/Agent definition does not mutate an already accepted command.
 - `resume` is null for a new run; for resume it contains `resume_ref`, `input_submission_id`, and `expected_session_revision`.
+- `resolved_manifest` and all referenced resources are re-authorized by Go at operation time; the resolved grants are not an authorization bypass.
 - Python validates schema, assignment/version availability, deadline and granted capabilities before graph execution. Go remains the authorization authority; Python enforces the signed/resolved grants it receives.
 
 ## 3. Runtime events
