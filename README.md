@@ -1,0 +1,117 @@
+# AI Creative Studio
+
+An extensible AI creative platform for multi-agent collaboration, multimodal content creation, and cross-media adaptation.
+
+**Architecture baseline:** Go control plane + Python Agent Engine (Deep Agents / LangGraph / LangChain).
+
+> Status: Architecture Foundation (M0). This repository currently defines the intended architecture and engineering boundaries; it is not yet a production-ready implementation.
+
+## Product scope
+
+AI Creative Studio supports creative work across novels, screenplays, film and short-form video, advertising, music, audio drama, comics, animation, and game narratives. It also supports adaptation between media, such as novel-to-series, novel-to-film, novel-to-audio-drama, and screenplay-to-video.
+
+The platform models professional identities (Roles), reusable methods (Skills), executable agents (Agents), and external operations (Tools) as separate concepts. Creative workflows assemble these capabilities rather than hard-coding one runtime per profession.
+
+## Architecture at a glance
+
+- **Go Platform / Control Plane:** identity, tenancy, permissions, creative domain, workflow lifecycle, job scheduling, provider governance, memory and workspace APIs, artifact metadata, audit, quotas, and messaging.
+- **Python Agent Engine:** Deep Agents harness, LangGraph execution, planning, subagents, skill loading, model/tool adapters, streaming, and graph checkpoints.
+- **PostgreSQL:** business data owned by Go; Agent Engine checkpoints isolated by schema/database role.
+- **RocketMQ:** asynchronous command/event transport between the platform and Agent Engine.
+- **S3-compatible object storage (RustFS or managed S3):** durable assets and workspace objects; Go owns metadata and authorization.
+- **Web application:** creative workspace, project/team configuration, artifact review, feedback, and generation controls.
+
+Go owns business execution lifecycle. Python owns the internal execution of an Agent graph. These are intentionally separate control planes.
+
+## Repository layout
+
+```text
+apps/
+  control/                 Go control plane (planned)
+  agent-engine/             Python Agent Engine (planned)
+  web/                      Web application (planned)
+packages/
+  contracts/                Versioned API and event contracts
+  schemas/                  JSON Schemas and structured output schemas
+  sdk/                      Generated/client SDKs (later)
+  prompts/                  Governed prompt assets
+capabilities/               Reusable modality/provider capabilities
+skills/                     Profession- and task-oriented skills
+workflows/                  Creative workflow definitions
+infra/                       Local development and deployment assets
+tools/                       Code generation and validation
+docs/
+  architecture/              System architecture and boundaries
+  domain/                    Creative domain model
+  database/                  Data ownership and schema design
+  contracts/                 Messaging and runtime contracts
+  migration/                 Legacy assessment and migration plan
+  development/               Engineering standards and roadmap
+  adr/                       Architecture Decision Records
+```
+
+Directories will be introduced when they contain owned code or documentation; this tree is a target layout, not a mandate to create empty directories.
+
+## First validated scenario
+
+The first end-to-end product scenario is **novel-to-screenplay adaptation**:
+
+1. Import and segment a source work with provenance.
+2. Extract characters, relationships, events, timeline, world rules, themes, and foreshadowing into a reviewable Story Bible.
+3. Create an adaptation brief and policy (STRICT, BALANCED, or CREATIVE).
+4. Build series/episode/scene breakdowns.
+5. Generate scenes with source mappings.
+6. Review source fidelity, continuity, dramatic quality, and production feasibility.
+7. Apply targeted feedback and create new artifact versions/attempts without destroying history.
+
+Text-first delivery validates the domain before image, audio, music, and video expansion.
+
+## Architecture documents
+
+- [Architecture RFC](docs/architecture/architecture-rfc.md)
+- [System overview](docs/architecture/system-overview.md)
+- [Go / Python boundary](docs/architecture/go-python-boundary.md)
+- [Agent Engine design](docs/architecture/agent-engine-design.md)
+- [Workflow Engine design](docs/architecture/workflow-engine-design.md)
+- [Memory architecture](docs/architecture/memory-architecture.md)
+- [Workspace architecture](docs/architecture/workspace-architecture.md)
+- [Creative domain model](docs/domain/creative-domain-model.md)
+- [Artifact model](docs/domain/artifact-model.md)
+- [Capability model](docs/domain/capability-model.md)
+- [Adaptation domain](docs/domain/adaptation-domain.md)
+- [Database overview](docs/database/schema-overview.md)
+- [Data ownership](docs/database/data-ownership.md)
+- [Event contracts](docs/contracts/event-contracts.md)
+- [Agent Runtime contracts](docs/contracts/agent-runtime-contracts.md)
+- [Legacy assessment](docs/migration/legacy-assessment.md)
+- [Migration plan](docs/migration/migration-plan.md)
+- [Development standards](docs/development/engineering-standards.md)
+- [Roadmap](docs/development/roadmap.md)
+- [ADR index](docs/adr/README.md)
+
+## Development status
+
+| Milestone | Scope | Status |
+|---|---|---|
+| M0 | Architecture baseline and decisions | In progress |
+| M1 | Platform foundation | Not started |
+| M2 | Creative core | Not started |
+| M3 | Agent Engine | Not started |
+| M4 | Workflow Engine | Not started |
+| M5 | Novel-to-screenplay scenario | Not started |
+| M6 | Multimodal expansion | Not started |
+
+## Core principles
+
+1. Role, Skill, Agent, and Tool are distinct domain concepts.
+2. Go owns business state and scheduling; Python owns graph execution and checkpoints.
+3. The platform uses versioned contracts and idempotent asynchronous processing.
+4. Artifacts are immutable/versioned outputs; feedback creates explicit new attempts.
+5. Source provenance is preserved during adaptation and transformation.
+6. Memory is scoped; transient feedback is not silently promoted to long-term preference.
+7. Provider credentials, budgets, permissions, and usage are centrally governed.
+8. External tool execution is mediated by authenticated, least-privilege interfaces.
+
+## License
+
+No license has been selected yet. Until a license is added, all rights are reserved by the repository owner.
