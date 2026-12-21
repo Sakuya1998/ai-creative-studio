@@ -12,7 +12,7 @@
   },
   "occurred_at": "2026-12-21T10:00:00Z",
   "message_id": "eeeeeeee-eeee-4eee-8eee-000000000004",
-  "message_type": "agent.execution.artifact-proposed.v1",
+  "message_type": "agent.execution.artifact_proposed.v1",
   "payload": {
     "execution_id": "66666666-6666-4666-8666-666666666666",
     "job_id": "55555555-5555-4555-8555-555555555555",
