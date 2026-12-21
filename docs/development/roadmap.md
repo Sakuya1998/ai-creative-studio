@@ -16,7 +16,7 @@ Status: source-tree audit documented. Local test/build, API/schema mapping and s
 
 Freeze Agent Execution, Agent Session/Checkpoint, Workflow/Job, Tool/Workspace/Memory and cross-service versioning contracts.
 
-Status: normative v1 documents committed. Shared JSON Schema fixtures, language-specific validators and executable compatibility tests are implementation tasks before service integration.
+Status: normative v1 design documents, initial common-envelope/Agent Execution JSON Schemas and valid fixtures committed. Remaining: per-event schemas/invalid fixtures, strict resolved-manifest validation, Tool/Workspace/Memory OpenAPI, Go/Python validators and executable compatibility/integration tests. See [M0.3 contract freeze](../contracts/m0.3-contract-freeze.md).
 
 ### M0 exit criteria
 
