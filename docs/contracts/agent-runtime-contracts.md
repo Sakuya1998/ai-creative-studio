@@ -1,7 +1,8 @@
 # Agent Runtime Contracts
 
-Status: **M0.3 frozen baseline**. See the normative contracts:
+Status: **M0.3 baseline; M0.3.1 event conformance package added**. Normative contracts:
 - [Agent Execution v1](agent-execution-v1.md)
+- [M0.3.1 Agent Execution Conformance](m0.3.1-agent-execution-conformance.md)
 - [Agent Session and Checkpoint v1](agent-session-checkpoint-v1.md)
 - [Workflow and Job v1](workflow-job-contract-v1.md)
 - [Tool, Workspace and Memory v1](tool-workspace-memory-v1.md)
@@ -17,7 +18,7 @@ Go sends an immutable, version-pinned `agent.execution.requested.v1` command. It
 
 ## Runtime events
 
-Python emits started, progressed, input_required, artifact_proposed, succeeded, failed and cancelled events. State-changing events carry execution/job/fencing/session identity and sequence. Go validates current lease, fencing, aggregate version and resource scope before applying business transitions.
+Python emits started, progressed, input_required, artifact_proposed, succeeded, failed and cancelled events. Every event carries execution/job/lease/fencing/session identity and a monotonically increasing event_sequence. The JSON Schema enforces event-specific required fields and rejects unknown payload fields. Go validates current lease, fencing, aggregate version and resource scope before applying business transitions.
 
 An Artifact proposal is not a persisted Artifact until Go validates and records it. Progress events do not directly change Job status.
 

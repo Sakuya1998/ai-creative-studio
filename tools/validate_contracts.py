@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Validate versioned JSON contract schemas and fixtures."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from jsonschema import Draft202012Validator, FormatChecker
+from referencing import Registry, Resource
+
+ROOT = Path(__file__).resolve().parents[1]
+CONTRACTS = ROOT / "packages" / "contracts"
+SCHEMAS = CONTRACTS / "jsonschema"
+FIXTURES = CONTRACTS / "fixtures"
+
+
+def load(path: Path):
+    with path.open(encoding="utf-8") as stream:
+        return json.load(stream)
+
+
+def validator(schema_name: str) -> Draft202012Validator:
+    schema_path = SCHEMAS / schema_name
+    schema = load(schema_path)
+    common = load(SCHEMAS / "common-envelope.v1.schema.json")
+    registry = Registry().with_resource(common["$id"], Resource.from_contents(common))
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema, registry=registry, format_checker=FormatChecker())
+
+
+def main() -> int:
+    checks = [
+        ("agent.execution.requested.v1.schema.json", FIXTURES / "agent.execution.requested.v1"),
+        ("agent.execution.event.v1.schema.json", FIXTURES / "agent.execution.event.v1"),
+    ]
+    count = 0
+    failures: list[str] = []
+    for schema_name, fixture_dir in checks:
+        check = validator(schema_name)
+        for path in sorted(fixture_dir.glob("valid-*.json")):
+            errors = sorted(check.iter_errors(load(path)), key=lambda err: list(err.path))
+            if errors:
+                failures.extend(f"{path.relative_to(ROOT)}: {' / '.join(map(str, err.path))}: {err.message}" for err in errors)
+            else:
+                count += 1
+
+    # Negative conformance checks: required event fields and fencing metadata are mandatory.
+    event_check = validator("agent.execution.event.v1.schema.json")
+    valid_event = load(FIXTURES / "agent.execution.event.v1" / "valid-progressed.json")
+    for label, mutate in [
+        ("missing event_sequence", lambda item: item["payload"].pop("event_sequence")),
+        ("missing progress stage", lambda item: item["payload"].pop("stage")),
+        ("invalid progress percent", lambda item: item["payload"].update(progress_percent=101)),
+    ]:
+        candidate = json.loads(json.dumps(valid_event))
+        mutate(candidate)
+        if not list(event_check.iter_errors(candidate)):
+            failures.append(f"negative fixture unexpectedly accepted: {label}")
+        else:
+            count += 1
+
+    if failures:
+        print("\n".join(failures), file=sys.stderr)
+        return 1
+    print(f"Contract validation passed: {count} positive/negative checks.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

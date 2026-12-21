@@ -3,57 +3,346 @@
   "$id": "https://ai-creative-studio.local/contracts/agent.execution.event.v1.schema.json",
   "title": "Agent Execution Event v1",
   "allOf": [
-    {"$ref": "common-envelope.v1.schema.json"},
     {
+      "$ref": "common-envelope.v1.schema.json"
+    }
+  ],
+  "properties": {
+    "message_type": {
+      "enum": [
+        "agent.execution.started.v1",
+        "agent.execution.progressed.v1",
+        "agent.execution.input_required.v1",
+        "agent.execution.artifact_proposed.v1",
+        "agent.execution.succeeded.v1",
+        "agent.execution.failed.v1",
+        "agent.execution.cancelled.v1"
+      ]
+    },
+    "payload": {
       "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution_id",
+        "job_id",
+        "job_attempt",
+        "lease_id",
+        "fencing_token",
+        "agent_session_id",
+        "session_revision",
+        "event_sequence"
+      ],
+      "properties": {
+        "execution_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "job_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "job_attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lease_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "fencing_token": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "agent_session_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "session_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "event_sequence": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "runtime_instance_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "progress_percent": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "interrupt_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "resume_ref": {
+          "type": "string",
+          "minLength": 16
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 10000
+        },
+        "input_schema": {
+          "type": "object"
+        },
+        "proposal_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "artifact_kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "content_ref": {
+          "type": "object",
+          "required": [
+            "kind",
+            "id"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "additionalProperties": false
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "schema_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "provenance": {
+          "type": "object"
+        },
+        "result_ref": {
+          "type": "object",
+          "required": [
+            "kind",
+            "id"
+          ],
+          "properties": {
+            "kind": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          "additionalProperties": false
+        },
+        "usage": {
+          "type": "object",
+          "properties": {
+            "input_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "output_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "total_tokens": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "cost_microusd": {
+              "type": "integer",
+              "minimum": 0
+            }
+          },
+          "additionalProperties": false
+        },
+        "finished_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "error": {
+          "type": "object",
+          "required": [
+            "code",
+            "category",
+            "message",
+            "retryable",
+            "diagnostic_id"
+          ],
+          "properties": {
+            "code": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_]{2,127}$"
+            },
+            "category": {
+              "enum": [
+                "validation",
+                "permission",
+                "budget",
+                "deadline",
+                "cancellation",
+                "provider",
+                "tool",
+                "model",
+                "checkpoint",
+                "transient_infrastructure",
+                "internal"
+              ]
+            },
+            "message": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2000
+            },
+            "retryable": {
+              "type": "boolean"
+            },
+            "diagnostic_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "details": {
+              "type": "object"
+            }
+          },
+          "additionalProperties": false
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        }
+      }
+    }
+  },
+  "required": [
+    "message_type",
+    "payload"
+  ],
+  "oneOf": [
+    {
       "properties": {
         "message_type": {
-          "enum": [
-            "agent.execution.started.v1",
-            "agent.execution.progressed.v1",
-            "agent.execution.input_required.v1",
-            "agent.execution.artifact_proposed.v1",
-            "agent.execution.succeeded.v1",
-            "agent.execution.failed.v1",
-            "agent.execution.cancelled.v1"
-          ]
+          "const": "agent.execution.started.v1"
         },
         "payload": {
-          "type": "object",
-          "required": ["execution_id", "job_id", "job_attempt", "fencing_token", "agent_session_id", "session_revision", "event_sequence"],
-          "properties": {
-            "execution_id": {"type": "string", "format": "uuid"},
-            "job_id": {"type": "string", "format": "uuid"},
-            "job_attempt": {"type": "integer", "minimum": 1},
-            "lease_id": {"type": "string", "format": "uuid"},
-            "fencing_token": {"type": "integer", "minimum": 1},
-            "agent_session_id": {"type": "string", "format": "uuid"},
-            "session_revision": {"type": "integer", "minimum": 1},
-            "event_sequence": {"type": "integer", "minimum": 1},
-            "occurred_at": {"type": "string", "format": "date-time"},
-            "stage": {"type": "string"},
-            "message": {"type": "string"},
-            "progress_percent": {"type": "number", "minimum": 0, "maximum": 100},
-            "resume_ref": {"type": "string"},
-            "expires_at": {"type": "string", "format": "date-time"},
-            "question": {"type": "string"},
-            "input_schema": {"type": "object"},
-            "proposal_id": {"type": "string", "format": "uuid"},
-            "artifact_kind": {"type": "string"},
-            "content_ref": {"type": "object"},
-            "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
-            "schema_version": {"type": "integer", "minimum": 1},
-            "provenance": {"type": "object"},
-            "result_ref": {"type": "object"},
-            "usage": {"type": "object"},
-            "finished_at": {"type": "string", "format": "date-time"},
-            "error": {"type": "object"},
-            "reason": {"type": "string"}
-          },
-          "additionalProperties": true
+          "required": [
+            "started_at",
+            "runtime_instance_id"
+          ]
         }
-      },
-      "required": ["message_type", "payload"]
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "agent.execution.progressed.v1"
+        },
+        "payload": {
+          "required": [
+            "stage",
+            "message"
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "agent.execution.input_required.v1"
+        },
+        "payload": {
+          "required": [
+            "interrupt_id",
+            "resume_ref",
+            "expires_at",
+            "question",
+            "input_schema"
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "agent.execution.artifact_proposed.v1"
+        },
+        "payload": {
+          "required": [
+            "proposal_id",
+            "artifact_kind",
+            "content_ref",
+            "sha256",
+            "schema_version",
+            "provenance"
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "agent.execution.succeeded.v1"
+        },
+        "payload": {
+          "required": [
+            "result_ref",
+            "usage",
+            "finished_at"
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "agent.execution.failed.v1"
+        },
+        "payload": {
+          "required": [
+            "error",
+            "finished_at"
+          ]
+        }
+      }
+    },
+    {
+      "properties": {
+        "message_type": {
+          "const": "agent.execution.cancelled.v1"
+        },
+        "payload": {
+          "required": [
+            "reason",
+            "finished_at"
+          ]
+        }
+      }
     }
   ]
 }

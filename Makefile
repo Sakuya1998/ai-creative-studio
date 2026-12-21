@@ -1,9 +1,9 @@
 SHELL := /bin/bash
 
-.PHONY: help fmt lint test validate
+.PHONY: help fmt lint test validate validate-contracts
 
 help:
-	@printf "%s\n" "Targets:" "  validate  Validate repository structure and required architecture docs"
+	@printf "%s\\n" "Targets:" "  validate            Validate repository structure and required architecture docs" "  validate-contracts  Validate JSON contract schemas and fixtures"
 
 validate:
 	@test -f README.md
@@ -15,3 +15,6 @@ validate:
 	@test -f docs/contracts/event-contracts.md
 	@test -f docs/adr/README.md
 	@echo "Architecture baseline files are present."
+
+validate-contracts:
+	python tools/validate_contracts.py
