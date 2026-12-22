@@ -53,6 +53,14 @@ def main() -> int:
         for path in sorted(fixture_dir.glob("invalid-*.json")):
             instance = load(path)
             errors = list(check.iter_errors(instance))
+            if path.name == "invalid-thread-mismatch.json":
+                # Cross-field thread/session identity is deliberately enforced by typed validators.
+                if errors:
+                    failures.append(f"{path.relative_to(ROOT)}: schema must leave cross-field identity to typed validation")
+                else:
+                    count += 1
+                continue
+
             semantic_errors = []
             if schema_name == "internal-capability-request.v1.schema.json":
                 context = instance.get("context", {})
