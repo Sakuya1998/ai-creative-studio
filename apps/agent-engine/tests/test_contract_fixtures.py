@@ -47,6 +47,26 @@ def test_valid_events_match_schema_and_typed_payload(path: Path) -> None:
     assert event.payload.event_sequence >= 1
 
 
+def test_event_rejects_payload_variant_mismatch() -> None:
+    started = json.loads((FIXTURES / "agent.execution.event.v1" / "valid-started.json").read_text(encoding="utf-8"))
+    progressed = json.loads((FIXTURES / "agent.execution.event.v1" / "valid-progressed.json").read_text(encoding="utf-8"))
+    with pytest.raises(ValidationError):
+        AgentExecutionEvent(
+            envelope=MessageEnvelope.model_validate(started),
+            payload=progressed["payload"],
+        )
+
+
+def test_event_rejects_unknown_message_type() -> None:
+    started = json.loads((FIXTURES / "agent.execution.event.v1" / "valid-started.json").read_text(encoding="utf-8"))
+    started["message_type"] = "agent.execution.unknown.v1"
+    with pytest.raises(ValidationError):
+        AgentExecutionEvent(
+            envelope=MessageEnvelope.model_validate(started),
+            payload=started["payload"],
+        )
+
+
 @pytest.mark.parametrize("path", sorted((FIXTURES / "agent.session.checkpoint.v1").glob("valid-*.json")))
 def test_valid_checkpoint_metadata_matches_schema_and_model(path: Path) -> None:
     metadata = json.loads(path.read_text(encoding="utf-8"))

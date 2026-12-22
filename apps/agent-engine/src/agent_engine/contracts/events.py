@@ -76,7 +76,7 @@ class EventError(StrictModel):
     message: str = Field(min_length=1, max_length=2000)
     retryable: bool
     diagnostic_id: UUID
-    details: dict[str, Any] | None = None
+    details: dict[str, Any] = Field(default_factory=dict)
 
 
 class FailedPayload(EventBase):
