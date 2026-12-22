@@ -5,9 +5,9 @@ Target repository: https://github.com/Sakuya1998/ai-creative-studio
 
 ## Executive result
 
-**M0 architecture and contract deliverables are complete. Formal M0 exit remains BLOCKED by external legacy-repository execution and code-reuse authorization gates.**
+**M0 architecture and contract deliverables are complete. Legacy code-reuse authorization is confirmed. Formal M0 exit remains BLOCKED by pinned-revision legacy execution and automated security/dependency evidence.**
 
-This distinction is intentional: the new repository's contract conformance workflow passed, but that does not prove the legacy source repository builds, is safe to reuse, or is legally cleared for copying.
+This distinction is intentional: the new repository's contract conformance workflow passed, but that does not prove the legacy source repository builds or that its third-party dependencies and assets have passed compliance/security review.
 
 ## 1. Passed
 
@@ -38,16 +38,14 @@ Completed:
 - Recorded component-level reuse/refactor/rebuild/retire decisions.
 - Completed static security/dependency/license review.
 
-External blockers before any legacy code reuse:
-1. **Legacy build/test execution:** Go tests/vet, Python compile/lint/tests, container build and clean-checkout deployment validation have not been run against the pinned legacy checkout. The connector used for this audit can inspect source but does not provide a local execution environment.
-2. **License/right to reuse:** the pinned legacy tree contains no LICENSE, NOTICE or COPYING file. Repository ownership and permission to copy source/tests/prompts/migrations must be confirmed by the Repository Owner.
-3. **Automated security/dependency review:** no SAST, SBOM, dependency vulnerability scan, dependency license scan, secret scan or container scan was executed.
+Owner authorization: **confirmed on 2026-12-22**. The owner explicitly authorized reuse of legacy code, tests, prompts, schemas/contracts and migration assets. See [authorization record](../migration/legacy-reuse-authorization.md).
 
-Owners:
-- Repository Owner: confirm source ownership and reuse rights; add the intended license/rights statement.
-- Platform Engineering: run legacy build/test/container checks and produce security/dependency scan evidence.
+Remaining external validation gates before selecting components for migration:
+1. **Legacy build/test execution:** run Go tests/vet, Python compile/lint/tests, container build and clean-checkout validation against the pinned legacy checkout.
+2. **Automated security/dependency review:** produce SBOM, dependency vulnerability/license reports and secret-scan results; remediate or explicitly accept findings.
+3. **Third-party/public distribution review:** preserve third-party notices and confirm repository-level license text before public redistribution.
 
-Until these gates are closed, the legacy repository remains a read-only reference. No code or SQL migration is approved for copying.
+Owner: Platform Engineering. The authorization permits reuse of owner-owned assets; it does not certify that every legacy component is suitable to migrate.
 
 ## 3. Deferred to later milestones
 
@@ -64,6 +62,6 @@ Until these gates are closed, the legacy repository remains a read-only referenc
 - M0.1 Product & Architecture Baseline: **Passed**.
 - M0.2 Legacy Repository Audit: **Passed as a static audit; external execution/legal/security gates remain blocked**.
 - M0.3 Contract Freeze: **Passed for contract assets and target CI evidence**.
-- Overall M0: **Conditionally complete in design scope; formal closeout blocked until the three M0.2 external blockers are either resolved or explicitly accepted by the Repository Owner.**
+- Overall M0: **Conditionally complete in design scope; owner authorization is resolved, while legacy execution and automated security/dependency evidence remain open.**
 
 M0 does not mean production Go services, Python runtime, database migrations, RocketMQ infrastructure, object storage, or multimodal generation have been implemented. Those belong to M1 and later.

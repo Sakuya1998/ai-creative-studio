@@ -1,0 +1,174 @@
+name: Legacy Pinned Revision Validation
+
+on:
+  push:
+    paths:
+      - "docs/migration/legacy-reuse-authorization.md"
+      - "docs/migration/m0.2-*.md"
+      - ".github/workflows/legacy-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  go-validation:
+    name: Legacy Go tests and vet
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout pinned legacy source
+        uses: actions/checkout@v4
+        with:
+          repository: Sakuya1998/ai-content-platform
+          ref: 8689bf262d59c743753af14175e40df5623dc258
+          path: legacy
+          fetch-depth: 1
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: legacy/apps/control/go.mod
+          cache: false
+      - name: Verify Go modules
+        working-directory: legacy/apps/control
+        run: go mod verify
+      - name: Run Go race tests
+        working-directory: legacy/apps/control
+        run: go test -race ./...
+      - name: Run Go vet
+        if: always()
+        working-directory: legacy/apps/control
+        run: go vet ./...
+
+  python-validation:
+    name: Legacy Python compile, lint and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout pinned legacy source
+        uses: actions/checkout@v4
+        with:
+          repository: Sakuya1998/ai-content-platform
+          ref: 8689bf262d59c743753af14175e40df5623dc258
+          path: legacy
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.1"
+          enable-cache: false
+      - name: Install locked Python dependencies
+        id: install
+        working-directory: legacy/apps/runtime
+        run: uv sync --locked --all-extras
+      - name: Compile Python modules
+        if: always() && steps.install.outcome == 'success'
+        working-directory: legacy/apps/runtime
+        run: uv run --locked python -m compileall -q agent_runtime
+      - name: Ruff
+        if: always() && steps.install.outcome == 'success'
+        working-directory: legacy/apps/runtime
+        run: uv run --locked ruff check agent_runtime tests
+      - name: Pytest
+        if: always() && steps.install.outcome == 'success'
+        working-directory: legacy/apps/runtime
+        run: uv run --locked pytest
+      - name: Architecture boundary checks
+        if: always() && steps.install.outcome == 'success'
+        working-directory: legacy
+        run: uv run --project apps/runtime --locked python tools/dev/check_architecture.py
+
+  container-validation:
+    name: Legacy Compose and image build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pinned legacy source
+        uses: actions/checkout@v4
+        with:
+          repository: Sakuya1998/ai-content-platform
+          ref: 8689bf262d59c743753af14175e40df5623dc258
+          path: legacy
+          fetch-depth: 1
+      - name: Validate Compose
+        working-directory: legacy
+        run: docker compose -f infra/docker/docker-compose.yml config --quiet
+      - name: Build Runtime image
+        working-directory: legacy
+        run: docker build -f apps/runtime/Dockerfile -t ai-content-platform-runtime:audit .
+      - name: Build Control image
+        working-directory: legacy
+        run: docker build -f apps/control/Dockerfile -t ai-content-platform-control:audit apps/control
+
+  dependency-security:
+    name: Legacy dependency vulnerability and license inventory
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pinned legacy source
+        uses: actions/checkout@v4
+        with:
+          repository: Sakuya1998/ai-content-platform
+          ref: 8689bf262d59c743753af14175e40df5623dc258
+          path: legacy
+          fetch-depth: 1
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: legacy/apps/control/go.mod
+          cache: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.1"
+          enable-cache: false
+      - name: Go vulnerability scan
+        working-directory: legacy/apps/control
+        run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - name: Install Python lock and audit tools
+        working-directory: legacy/apps/runtime
+        run: |
+          uv sync --locked --all-extras
+          uv tool install pip-audit
+          uv tool install pip-licenses
+      - name: Export locked Python requirements
+        working-directory: legacy/apps/runtime
+        run: uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file /tmp/legacy-requirements.txt
+      - name: Python vulnerability scan
+        run: uv tool run pip-audit -r /tmp/legacy-requirements.txt --strict
+      - name: Go dependency license inventory
+        working-directory: legacy/apps/control
+        run: go run github.com/google/go-licenses@latest report ./... > /tmp/go-licenses.csv
+      - name: Python dependency license inventory
+        working-directory: legacy/apps/runtime
+        run: uv tool run pip-licenses --format=json --output-file /tmp/python-licenses.json
+      - name: Upload dependency license inventories
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legacy-dependency-license-inventories
+          path: |
+            /tmp/python-licenses.json
+            /tmp/go-licenses.csv
+          if-no-files-found: ignore
+      - name: Generate source SBOM
+        uses: anchore/sbom-action@v0
+        with:
+          path: legacy
+          format: cyclonedx-json
+          output-file: legacy-sbom.cdx.json
+          artifact-name: legacy-source-sbom
+
+  secret-scan:
+    name: Legacy secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout pinned legacy source and history
+        uses: actions/checkout@v4
+        with:
+          repository: Sakuya1998/ai-content-platform
+          ref: 8689bf262d59c743753af14175e40df5623dc258
+          path: legacy
+          fetch-depth: 0
+      - name: Gitleaks
+        run: docker run --rm -v "$GITHUB_WORKSPACE/legacy:/repo" zricethezav/gitleaks:v8.24.2 detect --source=/repo --verbose --redact

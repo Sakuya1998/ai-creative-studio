@@ -87,6 +87,7 @@ Text-first delivery validates the domain before image, audio, music, and video e
 - [M0.2 Audit Report](docs/migration/m0.2-audit-report.md)
 - [M0.2 Detailed API / SQL Mapping](docs/migration/m0.2-detailed-contract-mapping.md)
 - [M0.2 Security and License Review](docs/migration/m0.2-security-license-review.md)
+- [Legacy Reuse Authorization](docs/migration/legacy-reuse-authorization.md)
 - [M0 Acceptance Report](docs/development/m0-acceptance-report.md)
 - [Legacy assessment](docs/migration/legacy-assessment.md)
 - [Migration plan](docs/migration/migration-plan.md)

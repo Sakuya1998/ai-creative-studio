@@ -18,7 +18,7 @@ See [M0.2 Audit Report](m0.2-audit-report.md).
 
 Completed: source tree inventory, ownership conflict review, blocker identification and component migration decisions.
 
-Completed: detailed Go/API/SQL/event mapping and static security/license review. Outstanding before copying code: legacy Go/Python test execution, clean-checkout CI/build verification, automated dependency/license/vulnerability/secret scans, and source ownership/license confirmation. See [M0.2 detailed mapping](m0.2-detailed-contract-mapping.md) and [security/license review](m0.2-security-license-review.md).
+Completed: detailed Go/API/SQL/event mapping, static security/license review and owner authorization to reuse code/tests/prompts/migrations. Outstanding before selecting components for migration: pinned legacy Go/Python test execution, clean-checkout CI/build validation, automated dependency/license/vulnerability/secret scans, and third-party notice review. See [reuse authorization](legacy-reuse-authorization.md), [detailed mapping](m0.2-detailed-contract-mapping.md) and [security/license review](m0.2-security-license-review.md).
 
 ### M0.3 — Contract freeze
 
