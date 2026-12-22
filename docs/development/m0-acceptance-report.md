@@ -8,7 +8,7 @@ Legacy source: https://github.com/Sakuya1998/ai-content-platform@8689bf262d59c74
 
 **M0 is accepted as the Architecture Foundation milestone.** Product architecture, ownership boundaries, ADR governance and M0.3 executable contracts are complete. The legacy audit is also complete and has produced explicit component-level migration exclusions and security remediation gates.
 
-M0 acceptance does **not** certify that the legacy repository is production-buildable or that every legacy component is suitable for reuse. M1 may proceed using the clean target architecture. Legacy assets may be ported only when they pass the per-component gates in the migration plan.
+M0 acceptance does **not** certify that the legacy repository is production-buildable or that every legacy component is suitable for reuse. M1 may proceed using the clean target architecture. Legacy assets may be ported only after they pass the [per-component reuse gates](../migration/migration-plan.md#component-reuse-gates).
 
 ## 1. Passed — target repository
 
@@ -34,7 +34,7 @@ The target contract workflow used Go 1.24.13 and CPython 3.12.16. This evidence 
 - Mapped Go modules, 73 OpenAPI route entries, principal control/runtime SQL domains and event concepts.
 - Produced component-level reuse/refactor/rebuild/retire decisions.
 - Owner explicitly authorized reuse of legacy source, tests, prompts, schemas/contracts and migration assets on 2026-12-22. See [reuse authorization](../migration/legacy-reuse-authorization.md).
-- Ran a dedicated hosted validation workflow against the exact pinned revision: [Run 50961326604](https://github.com/Sakuya1998/ai-creative-studio/actions/runs/50961326604).
+- Ran a dedicated hosted validation workflow against the exact pinned revision: [pinned legacy validation run](https://github.com/Sakuya1998/ai-creative-studio/actions/runs/50961830070).
 
 ## 3. Legacy validation findings — migration gates, not hidden passes
 
@@ -54,7 +54,7 @@ The target contract workflow used Go 1.24.13 and CPython 3.12.16. This evidence 
 | Python pip-audit | Found 18 advisory records across 6 packages | Upgrade affected packages before reusing those dependency versions; details in security review |
 | Source SBOM | Generated successfully, CycloneDX JSON, 95,601 bytes | SBOM evidence retained as workflow artifact |
 | Gitleaks | Four historical generic-api-key matches, manually reviewed as sample/test placeholders | No live credential was confirmed; do not copy secrets or production .env files |
-| Dependency license inventory | Go inventory needs first-party exclusion; first Python attempt used an empty tool environment | Corrected inventory command is committed for a rerun; no complete license-compliance claim is made yet |
+| Dependency license inventory | Rerun produced 134 Python package entries and an empty Go inventory file | Complete the Go inventory and verify third-party licenses and notices for the components selected for reuse |
 
 Python vulnerability findings:
 - `urllib3 2.7.0`: 3 advisory records; fix 2.8.0.
@@ -70,7 +70,7 @@ These are 18 advisory records, not necessarily 18 distinct CVEs. Do not carry th
 
 | Item | Status | Owner / gate |
 |---|---|---|
-| RocketMQ server/client compatibility, FIFO/message-group, retry/DLQ and fault-injection PoC | Deferred | Platform Engineering; M1 prerequisite under ADR-0004 |
+| RocketMQ server/client compatibility, FIFO/message-group, retry/DLQ and fault-injection PoC | Deferred | Platform Engineering. [ADR-0004](../adr/ADR-0004-rocketmq.md) gates the M1 broker implementation. |
 | Concrete S3-compatible storage vendor/topology | Deferred | Platform Engineering; M1 evaluation |
 | Deep Agents/LangGraph exact production version matrix and checkpoint adapter compatibility | Deferred | Agent Engine; M3 implementation gate |
 | Database-backed concurrent Inbox/Outbox and fencing tests | Deferred | Go Platform; M1 |

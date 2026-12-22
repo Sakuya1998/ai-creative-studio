@@ -1,6 +1,6 @@
 # Product and Engineering Roadmap
 
-## M0 — Architecture Foundation
+## M0 — Architecture Foundation (Accepted)
 
 ### M0.1 — Product and architecture baseline
 
@@ -12,7 +12,7 @@ Status: baseline documented. ADRs 0001–0003 and 0005–0012 are accepted; ADR-
 
 Pin the legacy source SHA, inventory Go/Python/SQL/deployment assets, identify defects and ownership conflicts, and produce a component-level migration matrix.
 
-Status: source-tree, API/SQL mapping and static security/license reviews documented. Legacy execution validation, automated scans and rights confirmation remain external blockers before any code reuse. See [M0.2 audit report](../migration/m0.2-audit-report.md), [detailed mapping](../migration/m0.2-detailed-contract-mapping.md) and [security/license review](../migration/m0.2-security-license-review.md).
+The audit is complete. It includes source and contract mapping, owner authorization and hosted validation of the pinned revision. Legacy Go/Python tests and image builds failed, and security and third-party license findings apply to the affected reuse candidates. See the [M0.2 audit report](../migration/m0.2-audit-report.md), [security/license review](../migration/m0.2-security-license-review.md) and [pinned legacy validation run](https://github.com/Sakuya1998/ai-creative-studio/actions/runs/50961830070).
 
 ### M0.3 — Contract freeze
 
@@ -33,13 +33,15 @@ Completed increments:
 
 ### M0 acceptance
 
-Architecture and contract deliverables are complete. Formal M0 exit remains blocked by legacy execution validation and source-code reuse authorization/security gates. See [M0 Acceptance Report](m0-acceptance-report.md).
+M0 was accepted on 2026-12-22. The accepted baseline includes architecture, the legacy audit and executable contracts validated by target CI. See the [M0 Acceptance Report](m0-acceptance-report.md) and [target contract CI](https://github.com/Sakuya1998/ai-creative-studio/actions/runs/50961045950).
 
 ## M1 — Platform Foundation
 
-Go service skeleton, configuration, health/readiness, PostgreSQL migrations, identity/tenant foundation, RocketMQ Outbox/Inbox, object storage integration, structured logging/tracing, CI, local Compose.
+M1 can start from the clean target baseline. Any legacy component selected for reuse must pass the [per-component gates](../migration/migration-plan.md#component-reuse-gates).
 
-Exit: clean checkout builds; integration tests prove DB/message/object-store paths; secrets and tenant isolation tested. RocketMQ implementation is gated by ADR-0004 PoC evidence.
+Go service skeleton, configuration, health/readiness, Go-owned PostgreSQL migrations, identity/tenant foundation, transactional Outbox/Inbox, object storage integration, structured logging/tracing, CI, local Compose. The RocketMQ adapter requires acceptance of [ADR-0004](../adr/ADR-0004-rocketmq.md) after the compatibility PoC.
+
+Exit criteria include a clean-checkout build, integration tests for DB/message/object-store paths, and tests for secret handling and tenant isolation.
 
 ## M2 — Creative Core
 

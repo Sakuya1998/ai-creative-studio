@@ -1,6 +1,6 @@
 # ADR-0004: RocketMQ for Asynchronous Execution
 
-- Status: **Deferred — M1 prerequisite**
+- Status: **Deferred — M1 broker implementation gate**
 - Date: 2026-12-21
 - Owner: Platform Engineering
 
@@ -29,6 +29,6 @@ RocketMQ remains the preferred candidate; M1 must not ship a production broker a
 
 ## Consequences
 
-- M0 can freeze transport-independent delivery and recovery semantics without pretending vendor-specific behavior is validated.
+- M0 froze transport-independent delivery and recovery semantics. The clean M1 baseline can proceed while Platform Engineering runs the broker PoC. See the [M0 Acceptance Report](../development/m0-acceptance-report.md).
 - Inbox/Outbox and fencing remain mandatory regardless of transport.
 - M1 broker implementation is blocked on PoC evidence and this ADR's acceptance.

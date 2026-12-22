@@ -1,51 +1,60 @@
 # Legacy Migration Plan
 
+M0 was accepted on 2026-12-22. M1 can start from the clean target baseline. Each legacy component is eligible for reuse only after it passes the gates below. See the [M0 Acceptance Report](../development/m0-acceptance-report.md) and [roadmap](../development/roadmap.md).
+
 ## Principles
 
-- New repository is architecture and development baseline.
+- The target repository is the architecture and development baseline.
 - Legacy repository remains a read-only reference during migration.
 - No blind wholesale copy and no long-term dual ownership of one module.
-- Migrate only code passing tests, security/dependency review, and boundary review.
 - Go owns business state, scheduling, provider task lifecycle and business data.
 - Python owns Agent execution internals and LangGraph checkpoint persistence only.
 
 ## Phases
 
-### M0.2 — Repository audit (completed with execution gates outstanding)
+### M0.2 — Legacy repository audit (Complete)
 
-Source pinned at `ai-content-platform@8689bf262d59c743753af14175e40df5623dc258`.
-See [M0.2 Audit Report](m0.2-audit-report.md).
+The audit covered the source tree, API and SQL mapping, ownership conflicts, owner authorization and hosted checks against `ai-content-platform@8689bf262d59c743753af14175e40df5623dc258`. The pinned revision failed Go tests/vet, Python pytest collection and both image builds. Dependency advisories and third-party license review remain reuse gates. See the [M0.2 Audit Report](m0.2-audit-report.md), [detailed mapping](m0.2-detailed-contract-mapping.md), [security/license review](m0.2-security-license-review.md) and [pinned legacy validation run](https://github.com/Sakuya1998/ai-creative-studio/actions/runs/50961830070).
 
-Completed: source tree inventory, ownership conflict review, blocker identification and component migration decisions.
+### M0.3 — Contract freeze (Complete)
 
-Completed: detailed Go/API/SQL/event mapping, static security/license review and owner authorization to reuse code/tests/prompts/migrations. Outstanding before selecting components for migration: pinned legacy Go/Python test execution, clean-checkout CI/build validation, automated dependency/license/vulnerability/secret scans, and third-party notice review. See [reuse authorization](legacy-reuse-authorization.md), [detailed mapping](m0.2-detailed-contract-mapping.md) and [security/license review](m0.2-security-license-review.md).
+Agent Execution, Agent Session and Checkpoint, Workflow and Job, Tool/Workspace/Memory, Inbox/Outbox and messaging semantics were frozen with executable conformance assets. See the [M0.3 Contract Freeze](../contracts/m0.3-contract-freeze.md) and [target contract CI](https://github.com/Sakuya1998/ai-creative-studio/actions/runs/50961045950).
 
-### M0.3 — Contract freeze
+### M1 — Platform Foundation
 
-1. Freeze AgentExecution command/result/event schemas.
-2. Define Agent Session identity and checkpoint fencing metadata.
-3. Define Go-owned Job/Workflow state machine and Outbox/Inbox semantics.
-4. Define Tool invocation, Workspace access and Memory/Retrieval APIs.
-5. Add compatibility and conformance tests before implementing adapters.
+Establish the Go service, clean Go-owned PostgreSQL migrations and permissions, identity/tenancy, object storage, transactional Outbox/Inbox and local infrastructure. Gate the RocketMQ adapter on the M1 PoC and [ADR-0004](../adr/ADR-0004-rocketmq.md) acceptance.
 
-### M0.4 — Platform foundation
+### M2 — Creative Core
 
-1. Implement Go-owned Job/Workflow lifecycle, lease, heartbeat, fencing, retry, cancel and timeout.
-2. Implement transactional Outbox/Inbox and RocketMQ relay/projection.
-3. Implement Artifact/Version/Asset metadata and immutable execution snapshots.
-4. Establish Go-owned migrations and schema permissions.
+Implement Workspace, Project, Brief, Team, Role, Skill, Agent Definition and Assignment, Artifact and immutable Artifact Versions, Asset, Feedback, Review and Generation Attempt.
 
-### M0.5 — Agent Engine foundation
+### M3 — Agent Engine
 
-1. Create Python package and runtime image from a clean baseline.
-2. Add Deep Agents harness + LangGraph runtime.
-3. Add thin command consumer and result/event publisher.
-4. Add checkpoint saver scoped by Agent Session and fencing token.
-5. Ensure Python cannot mutate Go business tables or schedule Jobs.
+Build the Python package and runtime image on the target baseline. Add the Deep Agents harness, LangGraph execution, command/event adapters and checkpoint persistence scoped by Agent Session and fencing token.
 
-### M1+ — Creative Core and first vertical slice
+### M4 — Workflow Engine
 
-Implement generic Creative Project / Brief / Team / Role / Skill / Agent / Workflow / Artifact / Feedback first. Then deliver novel-to-screenplay with source provenance and Story Bible retrieval. Add image/video/audio modalities only after this slice is stable.
+Implement Go-owned Workflow and Job lifecycle, leases, heartbeats, fencing, retry, cancellation, deadlines and human review gates.
+
+### M5 — Novel-to-Screenplay
+
+Deliver the first vertical slice with source provenance, Story Bible retrieval, adaptation policy, scene generation and targeted revision.
+
+### M6 — Multimodal Expansion
+
+Introduce image, audio, music and video capabilities after the text vertical slice is stable.
+
+## Component reuse gates
+
+Owner authorization covers eligible owner-owned assets. Its scope and third-party limits are recorded in the [reuse authorization](legacy-reuse-authorization.md).
+
+For each candidate, record the pinned source revision and path, target path and owner, disposition, test evidence and rollback or replacement plan. Before porting it:
+
+1. Validate target contracts, ownership boundaries and authorization. Build from a clean target checkout and run the applicable tests. Rebuild or replace components with unresolved build or test failures.
+2. Review dependencies and security, including applicable vulnerability, secret and container checks. Remediate affected Python dependencies and re-audit the selected versions before reuse.
+3. Verify third-party licenses, notices and redistribution rights for the selected assets and dependencies. Resolve gaps in the inventory before approving the affected component.
+
+Create the target database schema with clean Go-owned migrations. Any legacy data migration requires a separate mapping, dry run, reconciliation and rollback plan.
 
 ## Component migration matrix
 
