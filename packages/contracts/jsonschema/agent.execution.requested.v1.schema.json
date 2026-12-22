@@ -3,99 +3,398 @@
   "$id": "https://ai-creative-studio.local/contracts/agent.execution.requested.v1.schema.json",
   "title": "Agent Execution Requested v1",
   "allOf": [
-    {"$ref": "common-envelope.v1.schema.json"},
     {
+      "$ref": "common-envelope.v1.schema.json"
+    }
+  ],
+  "properties": {
+    "message_type": {
+      "const": "agent.execution.requested.v1"
+    },
+    "payload": {
       "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "execution_id",
+        "workflow_run_id",
+        "work_item_id",
+        "job_id",
+        "job_attempt",
+        "lease_id",
+        "fencing_token",
+        "lease_expires_at",
+        "deadline_at",
+        "agent_assignment_id",
+        "agent_id",
+        "agent_definition_version_id",
+        "agent_session_id",
+        "session_revision",
+        "generation_attempt_id",
+        "execution_mode",
+        "resume",
+        "objective",
+        "input_refs",
+        "output_contract",
+        "resolved_manifest",
+        "limits",
+        "idempotency_key"
+      ],
       "properties": {
-        "message_type": {"const": "agent.execution.requested.v1"},
-        "payload": {
+        "execution_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "workflow_run_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "work_item_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "job_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "job_attempt": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lease_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "fencing_token": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lease_expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "deadline_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "agent_assignment_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "agent_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "agent_definition_version_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "agent_session_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "session_revision": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "generation_attempt_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "execution_mode": {
+          "enum": [
+            "new",
+            "resume"
+          ]
+        },
+        "resume": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "resume_ref",
+                "input_submission_id",
+                "expected_session_revision"
+              ],
+              "properties": {
+                "resume_ref": {
+                  "type": "string",
+                  "minLength": 16,
+                  "maxLength": 2048
+                },
+                "input_submission_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "expected_session_revision": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              }
+            }
+          ]
+        },
+        "objective": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 20000
+        },
+        "input_refs": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kind",
+              "id"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "artifact",
+                  "artifact_version",
+                  "asset",
+                  "source_segment",
+                  "story_element",
+                  "workspace_object",
+                  "memory_record"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "version": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "output_contract": {
           "type": "object",
           "additionalProperties": false,
           "required": [
-            "execution_id", "workflow_run_id", "work_item_id", "job_id",
-            "job_attempt", "lease_id", "fencing_token", "lease_expires_at",
-            "deadline_at", "agent_assignment_id", "agent_id",
-            "agent_definition_version_id", "agent_session_id",
-            "session_revision", "generation_attempt_id", "execution_mode",
-            "resume", "objective", "input_refs", "output_contract", "resolved_manifest",
-            "limits", "idempotency_key"
+            "schema_id",
+            "schema_version"
           ],
           "properties": {
-            "execution_id": {"type": "string", "format": "uuid"},
-            "workflow_run_id": {"type": "string", "format": "uuid"},
-            "work_item_id": {"type": "string", "format": "uuid"},
-            "job_id": {"type": "string", "format": "uuid"},
-            "job_attempt": {"type": "integer", "minimum": 1},
-            "lease_id": {"type": "string", "format": "uuid"},
-            "fencing_token": {"type": "integer", "minimum": 1},
-            "lease_expires_at": {"type": "string", "format": "date-time"},
-            "deadline_at": {"type": "string", "format": "date-time"},
-            "agent_assignment_id": {"type": "string", "format": "uuid"},
-            "agent_id": {"type": "string", "format": "uuid"},
-            "agent_definition_version_id": {"type": "string", "format": "uuid"},
-            "agent_session_id": {"type": "string", "format": "uuid"},
-            "session_revision": {"type": "integer", "minimum": 1},
-            "generation_attempt_id": {"type": "string", "format": "uuid"},
-            "execution_mode": {"enum": ["new", "resume"]},
-            "resume": {
-              "oneOf": [
-                {"type": "null"},
-                {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": ["resume_ref", "input_submission_id", "expected_session_revision"],
-                  "properties": {
-                    "resume_ref": {"type": "string", "minLength": 16},
-                    "input_submission_id": {"type": "string", "format": "uuid"},
-                    "expected_session_revision": {"type": "integer", "minimum": 1}
-                  }
-                }
-              ]
+            "schema_id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_.-]{1,127}$"
             },
-            "objective": {"type": "string", "minLength": 1, "maxLength": 20000},
-            "input_refs": {
+            "schema_version": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "resolved_manifest": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "role_version_id",
+            "skill_versions",
+            "tool_grants",
+            "prompt_version_id",
+            "model_policy_id",
+            "memory_scope",
+            "workspace_scope_id"
+          ],
+          "properties": {
+            "role_version_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "skill_versions": {
               "type": "array",
+              "maxItems": 100,
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["kind", "id"],
-                "properties": {"kind": {"type": "string"}, "id": {"type": "string", "format": "uuid"}}
+                "required": [
+                  "skill_id",
+                  "version_id"
+                ],
+                "properties": {
+                  "skill_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
               }
             },
-            "output_contract": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["schema_id", "schema_version"],
-              "properties": {"schema_id": {"type": "string"}, "schema_version": {"type": "integer", "minimum": 1}}
+            "tool_grants": {
+              "type": "array",
+              "maxItems": 100,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "tool_id",
+                  "version_id",
+                  "grant_id",
+                  "operations"
+                ],
+                "properties": {
+                  "tool_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "version_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "grant_id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "operations": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9_.:-]{1,127}$"
+                    }
+                  }
+                }
+              }
             },
-            "resolved_manifest": {"type": "object"},
-            "limits": {
+            "prompt_version_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "model_policy_id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "memory_scope": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["max_steps", "max_tool_calls", "max_tokens", "max_cost_microusd", "deadline_seconds"],
+              "required": [
+                "workspace_id",
+                "project_id"
+              ],
               "properties": {
-                "max_steps": {"type": "integer", "minimum": 1},
-                "max_tool_calls": {"type": "integer", "minimum": 0},
-                "max_tokens": {"type": "integer", "minimum": 1},
-                "max_cost_microusd": {"type": "integer", "minimum": 0},
-                "deadline_seconds": {"type": "integer", "minimum": 1}
+                "workspace_id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "project_id": {
+                  "oneOf": [
+                    {
+                      "type": "null"
+                    },
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  ]
+                }
               }
             },
-            "idempotency_key": {"type": "string", "minLength": 1, "maxLength": 255}
-          },
-          "allOf": [
-            {
-              "if": {"properties": {"execution_mode": {"const": "new"}}, "required": ["execution_mode"]},
-              "then": {"properties": {"resume": {"type": "null"}}}
-            },
-            {
-              "if": {"properties": {"execution_mode": {"const": "resume"}}, "required": ["execution_mode"]},
-              "then": {"properties": {"resume": {"type": "object"}}}
+            "workspace_scope_id": {
+              "type": "string",
+              "format": "uuid"
             }
-          ]
+          }
+        },
+        "limits": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max_steps",
+            "max_tool_calls",
+            "max_tokens",
+            "max_cost_microusd",
+            "deadline_seconds"
+          ],
+          "properties": {
+            "max_steps": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000
+            },
+            "max_tool_calls": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 10000
+            },
+            "max_tokens": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 10000000
+            },
+            "max_cost_microusd": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "deadline_seconds": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 604800
+            }
+          }
+        },
+        "idempotency_key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
         }
       },
-      "required": ["message_type", "payload"]
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "execution_mode": {
+                "const": "new"
+              }
+            },
+            "required": [
+              "execution_mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "resume": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "execution_mode": {
+                "const": "resume"
+              }
+            },
+            "required": [
+              "execution_mode"
+            ]
+          },
+          "then": {
+            "properties": {
+              "resume": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      ]
     }
+  },
+  "required": [
+    "message_type",
+    "payload"
   ]
 }

@@ -1,0 +1,74 @@
+{
+  "message_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c01",
+  "message_type": "agent.execution.requested.v1",
+  "schema_version": 1,
+  "occurred_at": "2026-12-21T10:00:00Z",
+  "producer": "go.workflow",
+  "tenant_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c02",
+  "workspace_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c03",
+  "correlation_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c04",
+  "aggregate": {
+    "type": "job",
+    "id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c05",
+    "version": 1
+  },
+  "payload": {
+    "execution_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c06",
+    "workflow_run_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c07",
+    "work_item_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c08",
+    "job_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c05",
+    "job_attempt": 1,
+    "lease_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c09",
+    "lease_expires_at": "2026-12-21T10:01:00Z",
+    "deadline_at": "2026-12-21T10:20:00Z",
+    "agent_assignment_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c10",
+    "agent_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c11",
+    "agent_definition_version_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c12",
+    "agent_session_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c13",
+    "session_revision": 1,
+    "generation_attempt_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c14",
+    "execution_mode": "new",
+    "resume": null,
+    "objective": "Draft a scene from the approved outline.",
+    "input_refs": [],
+    "output_contract": {
+      "schema_id": "screenplay.scene",
+      "schema_version": 1
+    },
+    "resolved_manifest": {
+      "role_version_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c15",
+      "skill_versions": [
+        {
+          "skill_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c16",
+          "version_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c17"
+        }
+      ],
+      "tool_grants": [
+        {
+          "tool_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c18",
+          "version_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c19",
+          "grant_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c20",
+          "operations": [
+            "workspace.read",
+            "artifact.propose"
+          ]
+        }
+      ],
+      "prompt_version_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c21",
+      "model_policy_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c22",
+      "memory_scope": {
+        "workspace_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c03",
+        "project_id": null
+      },
+      "workspace_scope_id": "2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c03"
+    },
+    "limits": {
+      "max_steps": 20,
+      "max_tool_calls": 10,
+      "max_tokens": 20000,
+      "max_cost_microusd": 500000,
+      "deadline_seconds": 1200
+    },
+    "idempotency_key": "job:2f6a3a21-7b5c-4a80-9bcb-4a4df3db5c05:logical-execution:v1"
+  }
+}

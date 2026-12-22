@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate versioned JSON contract schemas and fixtures."""
+"""Validate versioned JSON contract schemas and positive/negative fixtures."""
 from __future__ import annotations
 
 import json
@@ -21,8 +21,7 @@ def load(path: Path):
 
 
 def validator(schema_name: str) -> Draft202012Validator:
-    schema_path = SCHEMAS / schema_name
-    schema = load(schema_path)
+    schema = load(SCHEMAS / schema_name)
     common = load(SCHEMAS / "common-envelope.v1.schema.json")
     registry = Registry().with_resource(common["$id"], Resource.from_contents(common))
     Draft202012Validator.check_schema(schema)
@@ -36,17 +35,30 @@ def main() -> int:
     ]
     count = 0
     failures: list[str] = []
+    validators: dict[str, Draft202012Validator] = {}
+
     for schema_name, fixture_dir in checks:
         check = validator(schema_name)
+        validators[schema_name] = check
         for path in sorted(fixture_dir.glob("valid-*.json")):
             errors = sorted(check.iter_errors(load(path)), key=lambda err: list(err.path))
             if errors:
-                failures.extend(f"{path.relative_to(ROOT)}: {' / '.join(map(str, err.path))}: {err.message}" for err in errors)
+                failures.extend(
+                    f"{path.relative_to(ROOT)}: {' / '.join(map(str, err.path))}: {err.message}"
+                    for err in errors
+                )
             else:
                 count += 1
 
-    # Negative conformance checks: required event fields and fencing metadata are mandatory.
-    event_check = validator("agent.execution.event.v1.schema.json")
+        for path in sorted(fixture_dir.glob("invalid-*.json")):
+            errors = list(check.iter_errors(load(path)))
+            if not errors:
+                failures.append(f"{path.relative_to(ROOT)}: invalid fixture was unexpectedly accepted")
+            else:
+                count += 1
+
+    # Mutation-based negative checks protect important event invariants even if fixtures change.
+    event_check = validators["agent.execution.event.v1.schema.json"]
     valid_event = load(FIXTURES / "agent.execution.event.v1" / "valid-progressed.json")
     for label, mutate in [
         ("missing event_sequence", lambda item: item["payload"].pop("event_sequence")),
@@ -56,7 +68,7 @@ def main() -> int:
         candidate = json.loads(json.dumps(valid_event))
         mutate(candidate)
         if not list(event_check.iter_errors(candidate)):
-            failures.append(f"negative fixture unexpectedly accepted: {label}")
+            failures.append(f"negative mutation unexpectedly accepted: {label}")
         else:
             count += 1
 
