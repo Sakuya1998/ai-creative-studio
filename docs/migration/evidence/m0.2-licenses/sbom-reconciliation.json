@@ -1,0 +1,32 @@
+{
+  "source_revision": "8689bf262d59c743753af14175e40df5623dc258",
+  "source_sbom_sha256": "400ebde5cc6d899f033fc81ad6efd0038e099ee4450eec96e6215debfcdd8c90",
+  "go": {
+    "third_party_count": 85,
+    "matched_third_party_count": 85,
+    "inventory_only": [],
+    "sbom_only": [
+      {
+        "purl": "pkg:golang/stdlib@1.26.0",
+        "sbom_licenses": [
+          "BSD-3-Clause"
+        ]
+      }
+    ],
+    "sbom_first_party": [
+      "pkg:golang/github.com/Sakuya1998/ai-content-platform/apps/control",
+      "pkg:golang/github.com/Sakuya1998/ai-content-platform/apps/control@v0.0.0-20261014104212-20a3c2fbebf3"
+    ],
+    "missing_first_party": []
+  },
+  "python": {
+    "third_party_count": 136,
+    "matched_third_party_count": 136,
+    "inventory_only": [],
+    "sbom_only": [],
+    "sbom_first_party": [
+      "pkg:pypi/ai-content-platform@2.0.0"
+    ],
+    "missing_first_party": []
+  }
+}
