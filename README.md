@@ -27,7 +27,7 @@ Go owns business execution lifecycle. Python owns the internal execution of an A
 
 ```text
 apps/
-  control/                 Go contract assets (control-plane service planned)
+  control/                 Go Control Plane HTTP skeleton and contract assets
   agent-engine/             Python contract assets (Agent Engine runtime planned)
   web/                      Web application (planned)
 packages/
@@ -94,7 +94,7 @@ M6 adds independent comics, audio programs, music and screen production using sh
 | Milestone | Scope | Status |
 |---|---|---|
 | M0 | Architecture baseline, legacy audit and contract freeze | [Accepted](docs/development/m0-acceptance-report.md) |
-| M1 | Platform foundation | Ready to start from the clean target baseline. RocketMQ implementation requires the [ADR-0004 PoC](docs/adr/ADR-0004-rocketmq.md). |
+| M1 | Platform foundation | In progress. The [Go Control Plane HTTP skeleton](apps/control/README.md) is available. RocketMQ implementation requires the [ADR-0004 PoC](docs/adr/ADR-0004-rocketmq.md). |
 | M2 | Creative core | Not started |
 | M3 | Agent Engine | Not started |
 | M4 | Workflow Engine | Not started |
