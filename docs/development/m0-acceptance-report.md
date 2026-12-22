@@ -54,7 +54,7 @@ The target contract workflow used Go 1.24.13 and CPython 3.12.16. This evidence 
 | Python pip-audit | Found 18 advisory records across 6 packages | Candidate upgrades, exclusions and fresh audit are recorded in the [legacy Python dependency review](../migration/legacy-python-dependencies/README.md) |
 | Source SBOM | Generated successfully, CycloneDX JSON, 95,601 bytes | SBOM evidence retained as workflow artifact |
 | Gitleaks | Four historical generic-api-key matches, manually reviewed as sample/test placeholders | No live credential was confirmed; do not copy secrets or production .env files |
-| Dependency license inventory | Rerun produced 134 Python package entries and an empty Go inventory file | Complete the Go inventory and verify third-party licenses and notices for the components selected for reuse |
+| Dependency license inventory | Historical rerun produced 134 Python entries and an empty Go file. A follow-up matched 85 Go and 136 third-party Python entries against the source SBOM. [License inventory](../migration/m0.2-license-inventory.md) | Verify third-party licenses and notices for components selected for reuse |
 
 Python vulnerability findings:
 - `urllib3 2.7.0`: 3 advisory records; fix 2.8.0.
@@ -75,7 +75,7 @@ These are 18 advisory records, not necessarily 18 distinct CVEs. Do not carry th
 | Deep Agents/LangGraph exact production version matrix and checkpoint adapter compatibility | Deferred | Agent Engine; M3 implementation gate |
 | Database-backed concurrent Inbox/Outbox and fencing tests | Deferred | Go Platform; M1 |
 | Hash-enforced Python package installation | Deferred hardening | Platform Engineering |
-| Third-party license inventory and public redistribution license decision | Open compliance gate | Platform Engineering / Repository Owner |
+| Candidate-specific license and notice review and public redistribution license decision | Open compliance gate | Platform Engineering / Repository Owner |
 | Python dependency vulnerability remediation | Scoped candidate audited. Review and re-audit the dependency set selected for each component. | Agent Engine / Platform Engineering |
 
 ## 5. Formal M0 exit decision

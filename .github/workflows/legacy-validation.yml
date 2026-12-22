@@ -6,6 +6,8 @@ on:
       - "docs/migration/legacy-reuse-authorization.md"
       - "docs/migration/m0.2-*.md"
       - ".github/workflows/legacy-validation.yml"
+      - "tools/legacy_license_inventory.py"
+      - "docs/migration/evidence/m0.2-licenses/*.json"
   workflow_dispatch:
 
 permissions:
@@ -163,7 +165,11 @@ jobs:
     name: Legacy dependency vulnerability and license inventory
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      GOWORK: "off"
+      GOFLAGS: -mod=readonly
     steps:
+      - uses: actions/checkout@v4
       - name: Checkout pinned legacy source
         uses: actions/checkout@v4
         with:
@@ -186,43 +192,40 @@ jobs:
         continue-on-error: true
         working-directory: legacy/apps/control
         run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
-      - name: Install Python lock and audit tools
-        working-directory: legacy/apps/runtime
-        run: |
-          uv sync --locked --all-extras
-          uv tool install pip-audit
-          uv tool install pip-licenses
       - name: Export locked Python requirements
         working-directory: legacy/apps/runtime
         run: uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file /tmp/legacy-requirements.txt
       - name: Python vulnerability scan
         continue-on-error: true
         run: uv tool run pip-audit -r /tmp/legacy-requirements.txt --strict
-      - name: Go dependency license inventory
-        continue-on-error: true
+      - name: Download and verify pinned Go modules
+        shell: bash
         working-directory: legacy/apps/control
-        run: go run github.com/google/go-licenses@latest report --ignore github.com/Sakuya1998/ai-content-platform/apps/control ./... > /tmp/go-licenses.csv
-      - name: Python dependency license inventory
-        if: always()
-        working-directory: legacy/apps/runtime
-        run: uv tool run pip-licenses --python .venv/bin/python --format=json --output-file /tmp/python-licenses.json
-      - name: Upload dependency license inventories
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: legacy-dependency-license-inventories
-          path: |
-            /tmp/python-licenses.json
-            /tmp/go-licenses.csv
-          if-no-files-found: ignore
+        run: |
+          awk '$2 !~ /\/go\.mod$/ {print $1 "@" $2}' go.sum | xargs go mod download
+          go mod verify
       - name: Generate source SBOM
-        if: always()
         uses: anchore/sbom-action@v0
         with:
           path: legacy
           format: cyclonedx-json
+          syft-version: v1.42.3
           output-file: legacy-sbom.cdx.json
           artifact-name: legacy-source-sbom
+      - name: Install locked Python dependencies from wheels
+        working-directory: legacy/apps/runtime
+        run: uv sync --locked --all-extras --no-install-project --no-build
+      - name: Generate and reconcile third-party license inventories
+        run: |
+          legacy/apps/runtime/.venv/bin/python -I tools/legacy_license_inventory.py \
+            legacy legacy-sbom.cdx.json "$RUNNER_TEMP/legacy-license-inventories"
+      - name: Upload dependency license inventories and reconciliation
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legacy-dependency-license-inventories
+          path: ${{ runner.temp }}/legacy-license-inventories/*.json
+          if-no-files-found: error
 
   secret-scan:
     name: Legacy secret scan
