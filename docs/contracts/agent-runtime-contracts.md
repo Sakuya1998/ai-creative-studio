@@ -1,12 +1,13 @@
 # Agent Runtime Contracts
 
-Status: **M0.3 baseline; M0.3.1 event, M0.3.2 command, M0.3.3 cross-language models, and M0.3.4 session/checkpoint conformance assets added**. Normative contracts:
+Status: **M0.3 baseline; M0.3.1 event, M0.3.2 command, M0.3.3 cross-language models, M0.3.4 session/checkpoint and M0.3.5 typed event conformance assets added**. Normative contracts:
 - [Agent Execution v1](agent-execution-v1.md)
 - [M0.3.1 Agent Execution Event Conformance](m0.3.1-agent-execution-conformance.md)
 - [M0.3.2 Agent Execution Command Conformance](m0.3.2-agent-command-conformance.md)
 - [M0.3.3 Cross-Language Models](m0.3.3-cross-language-models.md)
 - [Agent Session and Checkpoint v1](agent-session-checkpoint-v1.md)
 - [M0.3.4 Session/Checkpoint Conformance](m0.3.4-session-checkpoint-conformance.md)
+- [M0.3.5 Event Typed Models and Drift Detection](m0.3.5-event-typed-models.md)
 - [Workflow and Job v1](workflow-job-contract-v1.md)
 - [Tool, Workspace and Memory v1](tool-workspace-memory-v1.md)
 - [Cross-Service Contract Versioning](contract-versioning.md)
@@ -25,9 +26,11 @@ The manifest contains identifiers and declared operations, not credentials. Go r
 
 ## Runtime events
 
-Python emits started, progressed, input_required, artifact_proposed, succeeded, failed and cancelled events. Every event carries execution/job/lease/fencing/session identity and a monotonically increasing event_sequence. Go validates current lease, fencing, aggregate version and resource scope before applying business transitions.
+Python emits started, progressed, input_required, artifact_proposed, succeeded, failed and cancelled events. Each event has a strict Go/Python typed payload model selected by `message_type`. The common payload identity includes execution/job/lease/fencing/session identity and a monotonically increasing event_sequence.
 
-An Artifact proposal is not a persisted Artifact until Go validates and records it. Progress events do not directly change Job status.
+The canonical JSON Schema and shared fixtures remain the wire-level authority. `tools/check_contract_drift.py` compares top-level payload properties with both language models. CI runs schema/fixture validation, Go tests, Python tests and drift detection.
+
+Go validates current lease, fencing, aggregate version and resource scope before applying business transitions. An Artifact proposal is not a persisted Artifact until Go validates and records it. Progress events do not directly change Job status.
 
 ## Session and checkpoint
 
