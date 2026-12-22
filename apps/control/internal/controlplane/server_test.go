@@ -7,6 +7,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -23,6 +24,56 @@ func TestHealthAndReadiness(t *testing.T) {
 	probe(t, s, "/healthz", http.StatusOK, `{"status":"ok"}`)
 	depErr = nil
 	probe(t, s, "/readyz", http.StatusOK, `{"status":"ready"}`)
+}
+
+func TestHealthRouteMethods(t *testing.T) {
+	s := New()
+	testServer := httptest.NewServer(s.http.Handler)
+	defer testServer.Close()
+	client := testServer.Client()
+	client.Timeout = 3 * time.Second
+
+	for _, route := range []struct {
+		path   string
+		status int
+	}{
+		{path: "/healthz", status: http.StatusOK},
+		{path: "/readyz", status: http.StatusServiceUnavailable},
+	} {
+		t.Run(route.path, func(t *testing.T) {
+			response, err := client.Head(testServer.URL + route.path)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer response.Body.Close()
+			body, err := io.ReadAll(response.Body)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if response.StatusCode != route.status || len(body) != 0 {
+				t.Fatalf("HEAD returned %d with body %q, want %d and no body", response.StatusCode, body, route.status)
+			}
+			if response.Header.Get("Content-Type") != "application/json" || response.Header.Get("Cache-Control") != "no-store" {
+				t.Fatalf("unexpected HEAD headers: %v", response.Header)
+			}
+
+			response, err = client.Post(testServer.URL+route.path, "application/json", nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			defer response.Body.Close()
+			if response.StatusCode != http.StatusMethodNotAllowed {
+				t.Fatalf("POST returned %d, want 405", response.StatusCode)
+			}
+			allowed := strings.FieldsFunc(strings.Join(response.Header.Values("Allow"), ","), func(r rune) bool {
+				return r == ',' || r == ' '
+			})
+			slices.Sort(allowed)
+			if !slices.Equal(allowed, []string{http.MethodGet, http.MethodHead}) {
+				t.Fatalf("allowed methods = %v, want GET and HEAD", allowed)
+			}
+		})
+	}
 }
 
 func TestReadinessRejectsMissingProbe(t *testing.T) {
@@ -60,7 +111,9 @@ func TestShutdownDrainsInFlightRequest(t *testing.T) {
 	s := New()
 	started := make(chan struct{})
 	release := make(chan struct{})
-	mux := s.http.Handler.(*http.ServeMux)
+	mux := http.NewServeMux()
+	mux.Handle("/", s.http.Handler)
+	s.http.Handler = mux
 	mux.HandleFunc("GET /work", func(w http.ResponseWriter, _ *http.Request) {
 		close(started)
 		<-release

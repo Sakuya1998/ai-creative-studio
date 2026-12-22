@@ -9,6 +9,8 @@ import (
 	"net/http"
 	"sync/atomic"
 	"time"
+
+	"github.com/go-chi/chi/v5"
 )
 
 // Check probes a required dependency and must honor context cancellation.
@@ -26,13 +28,13 @@ func New(checks ...Check) *Server {
 		checks:       append([]Check(nil), checks...),
 		probeTimeout: time.Second,
 	}
-	mux := http.NewServeMux()
-	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
-		writeStatus(w, http.StatusOK, `{"status":"ok"}`)
-	})
-	mux.HandleFunc("GET /readyz", s.readiness)
+	router := chi.NewRouter()
+	router.Get("/healthz", liveness)
+	router.Head("/healthz", liveness)
+	router.Get("/readyz", s.readiness)
+	router.Head("/readyz", s.readiness)
 	s.http = &http.Server{
-		Handler:           mux,
+		Handler:           router,
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      10 * time.Second,
@@ -68,6 +70,10 @@ func (s *Server) Run(ctx context.Context, listener net.Listener) error {
 		err = errors.Join(err, fmt.Errorf("serve control plane HTTP: %w", serve))
 	}
 	return err
+}
+
+func liveness(w http.ResponseWriter, _ *http.Request) {
+	writeStatus(w, http.StatusOK, `{"status":"ok"}`)
 }
 
 func (s *Server) readiness(w http.ResponseWriter, r *http.Request) {
