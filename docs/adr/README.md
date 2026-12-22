@@ -7,7 +7,7 @@ ADRs record context, alternatives, decision, consequences, and status. Proposed 
 | 0001 | Go Control Plane + Python Agent Engine | Proposed |
 | 0002 | Deep Agents, LangGraph, LangChain layering | Proposed |
 | 0003 | Business Workflow vs Agent Graph | **Accepted — M0.3 boundary** |
-| 0004 | RocketMQ asynchronous messaging | Proposed — client/topology validation pending |
+| 0004 | RocketMQ asynchronous messaging | **Deferred — M1 client/topology PoC required** |
 | 0005 | PostgreSQL schema/role ownership | **Accepted — M0 architecture** |
 | 0006 | S3-compatible object storage | Proposed |
 | 0007 | Role / Skill / Agent / Tool separation | Proposed |
@@ -23,5 +23,6 @@ M0.3 normative contracts:
 - Workflow and Job v1
 - Tool, Workspace and Memory v1
 - Cross-Service Contract Versioning
+- RocketMQ logical routing, retry and replay semantics (vendor-specific behavior remains gated by ADR-0004)
 
 Contract documentation establishes a baseline. Executable schemas, compatibility fixtures and integration tests remain required before production rollout.

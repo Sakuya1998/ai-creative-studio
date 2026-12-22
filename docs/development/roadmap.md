@@ -6,7 +6,7 @@
 
 Deliver product scope, system architecture, domain model, logical schema, architecture diagrams and initial ADRs.
 
-Status: architecture baseline is documented. ADR-0003 and ADR-0005 are accepted; remaining ADRs retain Proposed status until their options and evidence are complete.
+Status: architecture baseline is documented. ADR-0003 and ADR-0005 are accepted; ADR-0004 is explicitly deferred with an M1 PoC owner and evidence gate. Remaining ADRs retain Proposed status until their options and evidence are complete.
 
 ### M0.2 — Legacy repository audit
 
@@ -27,12 +27,13 @@ Completed increments:
 - M0.3.6 deterministic Go event-ingestion reducer and reliability semantics.
 - M0.3.7 durable Inbox/Outbox persistence contract and PostgreSQL ownership ADR.
 - M0.3.8 Tool/Workspace/Memory OpenAPI 3.1, scoped security context, error model and request-context fixtures.
+- M0.3.9 RocketMQ logical topics, tags, consumer groups, message groups, retry/DLQ/replay semantics and ADR-0004 deferral.
 
 Remaining M0.3 work:
-- RocketMQ topology, message groups, retries, DLQ and operational replay contract; ADR-0004 decision.
 - Semantic contract drift detection and executable state-transition/concurrency test matrix.
 - End-to-end contract scenarios for resume, cancellation, stale fencing, artifact proposal and duplicate delivery.
 - Reproducible dependency lockfiles and hosted CI verification.
+- RocketMQ compatibility PoC is an explicit M1 prerequisite, not an M0 claim.
 
 ### M0 exit criteria
 
@@ -47,7 +48,7 @@ Remaining M0.3 work:
 
 Go service skeleton, configuration, health/readiness, PostgreSQL migrations, identity/tenant foundation, RocketMQ Outbox/Inbox, object storage integration, structured logging/tracing, CI, local Compose.
 
-Exit: clean checkout builds; integration tests prove DB/message/object-store paths; secrets and tenant isolation tested.
+Exit: clean checkout builds; integration tests prove DB/message/object-store paths; secrets and tenant isolation tested. RocketMQ implementation is gated by ADR-0004 PoC evidence.
 
 ## M2 — Creative Core
 

@@ -17,6 +17,7 @@
 - [M0.3.6 Event Ingestion Reliability](m0.3.6-event-ingestion-reliability.md)
 - [M0.3.7 Transactional Inbox / Outbox Persistence Contract](m0.3.7-inbox-outbox-persistence.md)
 - [M0.3.8 Tool / Workspace / Memory OpenAPI and Security Conformance](m0.3.8-internal-api-openapi.md)
+- [M0.3.9 RocketMQ Topology and Operations](m0.3.9-rocketmq-topology-and-operations.md)
 
 ## Executable schemas and API specifications
 
