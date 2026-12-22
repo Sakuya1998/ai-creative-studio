@@ -1,6 +1,6 @@
 # ADR-0011: Feedback and Generation Attempt Lineage
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 
 ## Decision

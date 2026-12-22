@@ -1,6 +1,6 @@
 # ADR-0012: Source and Derived Work Provenance
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 
 ## Decision

@@ -6,13 +6,13 @@
 
 Deliver product scope, system architecture, domain model, logical schema, architecture diagrams and initial ADRs.
 
-Status: architecture baseline is documented. ADR-0003 and ADR-0005 are accepted; ADR-0004 is explicitly deferred with an M1 PoC owner and evidence gate. Remaining ADRs retain Proposed status until their options and evidence are complete.
+Status: baseline documented. ADRs 0001–0003 and 0005–0012 are accepted; ADR-0004 is explicitly deferred with an M1 PoC owner and evidence gate.
 
 ### M0.2 — Legacy repository audit
 
 Pin the legacy source SHA, inventory Go/Python/SQL/deployment assets, identify defects and ownership conflicts, and produce a component-level migration matrix.
 
-Status: source-tree audit documented. Local test/build, detailed API/schema mapping, and security/license validation remain pre-migration gates. See [M0.2 audit report](../migration/m0.2-audit-report.md).
+Status: source-tree, API/SQL mapping and static security/license reviews documented. Legacy execution validation, automated scans and rights confirmation remain external blockers before any code reuse. See [M0.2 audit report](../migration/m0.2-audit-report.md), [detailed mapping](../migration/m0.2-detailed-contract-mapping.md) and [security/license review](../migration/m0.2-security-license-review.md).
 
 ### M0.3 — Contract freeze
 
@@ -29,21 +29,11 @@ Completed increments:
 - M0.3.8 Tool/Workspace/Memory OpenAPI 3.1, scoped security context, error model and request-context fixtures.
 - M0.3.9 RocketMQ logical topics, tags, consumer groups, message groups, retry/DLQ/replay semantics and ADR-0004 deferral.
 - M0.3.10 shared Go/Python semantic scenarios for resume, cancellation, stale fencing, artifact proposal and duplicate delivery.
-- M0.3.11 Go checksums, exact-version Python dependency inputs and pinned CI toolchains.
+- M0.3.11 Go checksums, exact-version Python dependency inputs and pinned CI toolchains; target hosted CI passed.
 
-Remaining M0.3 work:
-- Hosted clean-checkout CI must pass all validation, Go/Python tests and drift checks.
-- Python package artifact hashes / hash-enforced installation remain supply-chain hardening.
-- Database-backed concurrency tests and RocketMQ compatibility PoC are explicit M1 prerequisites, not M0 claims.
+### M0 acceptance
 
-### M0 exit criteria
-
-- Architecture/domain/data ownership and Go/Python boundaries are unambiguous.
-- All normative v1 contracts have executable schemas/fixtures and compatibility checks appropriate to their boundary.
-- ADRs required by M0 are accepted or explicitly deferred with rationale and owner.
-- M0.2 audit conclusions, detailed migration mapping, and security/license/build validation gates are closed or explicitly accepted as external blockers before code migration.
-- Clean-checkout validation is reproducible and the final M0 acceptance report distinguishes passed, blocked and deferred evidence.
-- M0 does not imply production services or runtime infrastructure are implemented.
+Architecture and contract deliverables are complete. Formal M0 exit remains blocked by legacy execution validation and source-code reuse authorization/security gates. See [M0 Acceptance Report](m0-acceptance-report.md).
 
 ## M1 — Platform Foundation
 

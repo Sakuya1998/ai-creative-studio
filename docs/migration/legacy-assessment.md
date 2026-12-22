@@ -47,4 +47,4 @@ Rebuild the Python Agent Engine boundary, Go-owned Job lifecycle, checkpoint/ses
 
 ## Decision
 
-M0.2 repository-level audit is complete. Local execution validation, file-level Go/API/schema mapping, security/dependency/license review remain gates before code migration. See the detailed report for evidence, component decisions and sequencing.
+M0.2 repository-level architecture audit, API/schema mapping and static security/license review are complete. Local execution validation, clean-checkout build certification, automated security/dependency scans and source-license confirmation remain explicit gates before code migration. See the [detailed API/schema mapping](m0.2-detailed-contract-mapping.md), [security/license review](m0.2-security-license-review.md) and [audit report](m0.2-audit-report.md).

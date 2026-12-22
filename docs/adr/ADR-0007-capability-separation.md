@@ -1,6 +1,6 @@
 # ADR-0007: Separate Role, Skill, Agent, and Tool
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 
 ## Decision

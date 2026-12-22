@@ -1,6 +1,6 @@
 # ADR-0001: Go Control Plane and Python Agent Engine
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 
 ## Context

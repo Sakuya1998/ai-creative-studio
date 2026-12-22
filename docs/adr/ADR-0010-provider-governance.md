@@ -1,6 +1,6 @@
 # ADR-0010: Central Provider Governance
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 
 ## Decision

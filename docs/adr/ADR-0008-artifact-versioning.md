@@ -1,6 +1,6 @@
 # ADR-0008: Typed Artifacts and Immutable Versions
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 
 ## Decision

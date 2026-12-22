@@ -1,6 +1,6 @@
 # ADR-0009: Scoped Memory Layers
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 
 ## Decision
