@@ -75,7 +75,7 @@ These are 18 advisory records, not necessarily 18 distinct CVEs. Do not carry th
 | Deep Agents/LangGraph exact production version matrix and checkpoint adapter compatibility | Deferred | Agent Engine; M3 implementation gate |
 | Database-backed concurrent Inbox/Outbox and fencing tests | Deferred | Go Platform; M1 |
 | Hash-enforced Python package installation | Deferred hardening | Platform Engineering |
-| Candidate-specific license and notice review and public redistribution license decision | Open compliance gate | Platform Engineering / Repository Owner |
+| Candidate-specific third-party license and notice review for selected components | Open compliance gate | Platform Engineering / Repository Owner. The license inventory is complete; public redistribution scope is recorded in the [legacy reuse license record](../migration/legacy-reuse-license-record.md). |
 | Python dependency vulnerability remediation | Scoped candidate audited. Review and re-audit the dependency set selected for each component. | Agent Engine / Platform Engineering |
 
 ## 5. Formal M0 exit decision
