@@ -15,14 +15,15 @@ The repository owner explicitly confirmed that:
 2. The owner expressly authorizes reuse of legacy **source code, tests, prompts, schemas/contracts, SQL/migration assets and related engineering assets** in `ai-creative-studio`.
 3. The authorization covers selective copying, adaptation, refactoring, rewriting and porting, subject to the target architecture, security review and migration plan.
 4. This authorization does not require a wholesale repository copy. The target repository remains the architecture and product baseline.
+5. The owner permits public redistribution of legacy assets they own and adaptations of those assets in source code, software packages, and container images.
 
-This record captures the owner's explicit authorization supplied in the project conversation on 2026-12-22.
+In the project conversation on 2026-12-22, the owner directed the project to proceed with direct reuse and refactoring under this authorization.
 
 ## Scope and limitations
 
 - The authorization covers assets owned by the repository owner.
 - It does not override third-party dependency licenses, upstream notices, model/provider terms, fonts/media licenses or other third-party rights embedded in the legacy repository.
-- The legacy Python project metadata declares `license = { text = "MIT" }`, but the pinned repository tree has no root `LICENSE`, `NOTICE` or `COPYING` file. Do not infer that every third-party or bundled asset is MIT-licensed. Preserve available provenance and confirm the intended public-distribution license text before redistributing the combined project.
+- The legacy Python project metadata declares `license = { text = "MIT" }`, but the pinned repository tree has no root `LICENSE`, `NOTICE` or `COPYING` file. Record provenance and any applicable third-party licenses for the selected assets. The repository-wide license text is a separate release decision.
 - No secrets, credentials, customer data, production database contents or personal data are authorized for copying by this statement.
 - No legacy SQL migration is automatically applied to the target database. Any data migration requires a separate table/column mapping, dry run, reconciliation and rollback plan.
 - Security, dependency vulnerability, secret and container checks remain required. Owner authorization does not mean those checks have passed.
@@ -39,4 +40,4 @@ Every migrated component must record:
 
 ## Decision
 
-The **owner authorization gate is CLOSED** for the scope above. Automated validation and third-party compliance gates remain independently tracked in the M0.2 audit and M0 acceptance report.
+The **owner authorization gate is CLOSED** for the scope above. Automated validation remains tracked in the M0.2 audit and M0 acceptance report. The migration and redistribution decisions and candidate notice evidence are tracked in the [Legacy Reuse License Record](legacy-reuse-license-record.md).
