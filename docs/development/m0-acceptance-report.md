@@ -27,6 +27,8 @@ This distinction is intentional: the new repository's contract conformance workf
 
 The workflow was executed with Go 1.24.13 and CPython 3.12.16. The run's success is scoped to the target repository's current contract test suite.
 
+Historical CI evidence: the legacy repository's Actions run [40811961580](https://github.com/Sakuya1998/ai-content-platform/actions/runs/40811961580) for the exact pinned SHA ended in failure. The available API response did not expose job-level logs, so the root cause is not attributed to that run. The static source inspection independently identified the CI path mismatch and invalid Python syntax described in the audit.
+
 ## 2. M0.2 audit completed, execution gates blocked
 
 Completed:
