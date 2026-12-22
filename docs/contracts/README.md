@@ -15,6 +15,7 @@
 
 - [M0.3.5 Event Typed Models and Contract Drift Detection](m0.3.5-event-typed-models.md)
 - [M0.3.6 Event Ingestion Reliability](m0.3.6-event-ingestion-reliability.md)
+- [M0.3.7 Transactional Inbox / Outbox Persistence Contract](m0.3.7-inbox-outbox-persistence.md)
 
 ## Executable schemas
 

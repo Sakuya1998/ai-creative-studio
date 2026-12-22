@@ -6,21 +6,42 @@
 
 Deliver product scope, system architecture, domain model, logical schema, architecture diagrams and initial ADRs.
 
+Status: architecture baseline is documented. ADR-0003 and ADR-0005 are accepted; remaining ADRs retain Proposed status until their options and evidence are complete.
+
 ### M0.2 — Legacy repository audit
 
 Pin the legacy source SHA, inventory Go/Python/SQL/deployment assets, identify defects and ownership conflicts, and produce a component-level migration matrix.
 
-Status: source-tree audit documented. Local test/build, API/schema mapping and security/license validation remain pre-migration gates. See [M0.2 audit report](../migration/m0.2-audit-report.md).
+Status: source-tree audit documented. Local test/build, detailed API/schema mapping, and security/license validation remain pre-migration gates. See [M0.2 audit report](../migration/m0.2-audit-report.md).
 
 ### M0.3 — Contract freeze
 
 Freeze Agent Execution, Agent Session/Checkpoint, Workflow/Job, Tool/Workspace/Memory and cross-service versioning contracts.
 
-Status: normative v1 design documents, initial common-envelope/Agent Execution JSON Schemas and valid fixtures committed. Remaining: per-event schemas/invalid fixtures, strict resolved-manifest validation, Tool/Workspace/Memory OpenAPI, Go/Python validators and executable compatibility/integration tests. See [M0.3 contract freeze](../contracts/m0.3-contract-freeze.md).
+Completed increments:
+- M0.3.1 Agent Execution event conformance assets.
+- M0.3.2 closed-world execution command manifest.
+- M0.3.3 shared Go/Python typed models and fixture validation.
+- M0.3.4 Session/Checkpoint identity and fencing conformance.
+- M0.3.5 typed event models and schema/model drift detection.
+- M0.3.6 deterministic Go event-ingestion reducer and reliability semantics.
+- M0.3.7 durable Inbox/Outbox persistence contract and PostgreSQL ownership ADR.
+
+Remaining M0.3 work:
+- Tool/Workspace/Memory OpenAPI and security conformance fixtures.
+- RocketMQ topology, message groups, retries, DLQ and operational replay contract; ADR-0004 decision.
+- Semantic contract drift detection and executable state-transition/concurrency test matrix.
+- End-to-end contract scenarios for resume, cancellation, stale fencing, artifact proposal and duplicate delivery.
+- Reproducible dependency lockfiles and hosted CI verification.
 
 ### M0 exit criteria
 
-Major ownership/lifecycle ambiguities resolved; contracts reviewable and versioned; migration risks and open validation gates tracked. M0 does not imply production code is implemented.
+- Architecture/domain/data ownership and Go/Python boundaries are unambiguous.
+- All normative v1 contracts have executable schemas/fixtures and compatibility checks appropriate to their boundary.
+- ADRs required by M0 are accepted or explicitly deferred with rationale and owner.
+- M0.2 audit conclusions, detailed migration mapping, and security/license/build validation gates are closed or explicitly accepted as external blockers before code migration.
+- Clean-checkout validation is reproducible and the final M0 acceptance report distinguishes passed, blocked and deferred evidence.
+- M0 does not imply production services or runtime infrastructure are implemented.
 
 ## M1 — Platform Foundation
 

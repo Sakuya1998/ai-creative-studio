@@ -13,12 +13,16 @@ Logical proposal only; validate names/types during implementation.
 - adaptation: story_bibles, story_elements, adaptation_projects, adaptation_policies, adaptation_mappings, episodes, scenes.
 - provider: provider_accounts, model_routes, provider_tasks, provider_callbacks, usage_records, pricing_snapshots.
 - memory: memories, memory_embeddings, memory_links, memory_events.
-- messaging: outbox_events, inbox_messages, idempotency_records.
+- messaging: outbox_events, inbox_messages, inbox_conflicts, idempotency_records.
 - audit: audit_events.
 
 ## Python-owned schema
 
 agent_runtime: agent_sessions, graph checkpoints, and runtime metadata if needed. Let selected LangGraph checkpointer manage its table layout. Go business logic must not depend on checkpoint internals.
+
+## Messaging persistence boundary
+
+The logical Inbox key is `(tenant_id, consumer_name, message_id)`; the logical Outbox identity is the stable `message_id`. Both persist canonical envelope hashes. Inbox, business projection and any resulting Outbox record commit atomically in Go's transaction. See [M0.3.7 Inbox/Outbox Persistence Contract](../contracts/m0.3.7-inbox-outbox-persistence.md) for fields, retry semantics, ordering, claims and replay rules. This section is a logical schema contract, not executable DDL.
 
 ## Conventions
 

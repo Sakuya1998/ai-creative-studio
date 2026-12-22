@@ -7,8 +7,8 @@ ADRs record context, alternatives, decision, consequences, and status. Proposed 
 | 0001 | Go Control Plane + Python Agent Engine | Proposed |
 | 0002 | Deep Agents, LangGraph, LangChain layering | Proposed |
 | 0003 | Business Workflow vs Agent Graph | **Accepted — M0.3 boundary** |
-| 0004 | RocketMQ asynchronous messaging | Proposed |
-| 0005 | PostgreSQL schema/role ownership | Proposed |
+| 0004 | RocketMQ asynchronous messaging | Proposed — client/topology validation pending |
+| 0005 | PostgreSQL schema/role ownership | **Accepted — M0 architecture** |
 | 0006 | S3-compatible object storage | Proposed |
 | 0007 | Role / Skill / Agent / Tool separation | Proposed |
 | 0008 | Typed Artifact and immutable versions | Proposed |

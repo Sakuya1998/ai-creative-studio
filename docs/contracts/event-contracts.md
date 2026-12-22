@@ -1,6 +1,6 @@
 # RocketMQ Event and Command Contracts
 
-Status: **M0.3 frozen baseline**. Normative execution schemas are in [Agent Execution v1](agent-execution-v1.md); versioning and rollout rules are in [Contract Versioning](contract-versioning.md).
+Status: **M0.3 frozen baseline**. Normative execution schemas are in [Agent Execution v1](agent-execution-v1.md); versioning and rollout rules are in [Contract Versioning](contract-versioning.md). Durable Go-side processing semantics are specified in [M0.3.7 Inbox/Outbox Persistence Contract](m0.3.7-inbox-outbox-persistence.md).
 
 ## Envelope
 
@@ -23,7 +23,7 @@ Execution-specific payloads carry execution_id, workflow_run_id, work_item_id, j
 | `agent.execution.cancelled.v1` | Go -> Python | Stop execution cooperatively |
 | `agent.execution.resume_requested.v1` | Go -> Python | Resume after Go persisted user input/review |
 | `provider.task.submit_requested.v1` | Go -> provider worker | Submit governed provider task |
-| `provider.task.cancel_requested.v1` | Go -> provider worker | Cancel provider task |
+| `provider.task.cancel_requested.v1` | Go -> provider worker | Cancel governed provider task |
 
 ## Initial events
 
@@ -44,10 +44,11 @@ Execution-specific payloads carry execution_id, workflow_run_id, work_item_id, j
 ## Delivery and ordering
 
 - Assume at-least-once delivery.
-- Inbox dedupe uses message_id; domain side effects also require domain idempotency keys.
-- Acknowledge only after durable processing.
-- Poison messages use dead-letter handling with alert/replay controls.
-- Ordering is guaranteed only within a documented aggregate/message group; consumers validate aggregate version and event sequence.
+- Inbox uniqueness is scoped by `tenant_id + consumer_name + message_id`; business side effects also require domain idempotency keys.
+- Canonical payload identity uses SHA-256 over RFC 8785 canonical JSON for the complete validated envelope.
+- Acknowledge only after the Go Inbox, business projection and resulting Outbox transaction commits durably.
+- Poison messages are quarantined with stable reason codes and audited replay controls.
+- Ordering is guaranteed only within a documented aggregate/message group; consumers validate aggregate version and execution event sequence.
 - Stale fencing-token events may be retained for diagnostics but cannot mutate accepted business state.
 - Do not put secrets, provider credentials or unrestricted file URLs in messages.
 - Schema changes follow [Contract Versioning](contract-versioning.md).
