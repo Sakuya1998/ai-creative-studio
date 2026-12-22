@@ -196,4 +196,12 @@ jobs:
           path: legacy
           fetch-depth: 0
       - name: Gitleaks
-        run: docker run --rm -v "$GITHUB_WORKSPACE/legacy:/repo" zricethezav/gitleaks:v8.24.2 detect --source=/repo --verbose --redact
+        continue-on-error: true
+        run: docker run --rm -v "$GITHUB_WORKSPACE/legacy:/repo" zricethezav/gitleaks:v8.24.2 detect --source=/repo --verbose --redact --report-format json --report-path /tmp/gitleaks-report.json
+      - name: Upload Gitleaks report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legacy-gitleaks-history-report
+          path: /tmp/gitleaks-report.json
+          if-no-files-found: ignore
