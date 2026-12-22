@@ -61,17 +61,19 @@ Workflow definitions/versions, Runs, Work Items, scheduler, leases, heartbeat, r
 
 Exit: durable workflow survives restart and duplicate delivery without duplicate accepted results.
 
-## M5 — Novel-to-Screenplay
+## M5 — Text Creation and Adaptation
 
-Source ingestion, segmentation, Story Bible, adaptation brief/policy, episode/scene breakdown, screenplay generation, provenance, review, targeted regeneration.
+Deliver a shared workspace that starts a project from a selected text template. The first batch validates original novels, screenplays, articles and columns, and brand copy. The next batch extends the same workspace to narrative nonfiction, teaching materials, spoken scripts, poetry and lyrics, and interactive narratives. See the [scenario definitions and acceptance criteria](../domain/text-creation-scenarios.md).
 
-Exit: user traces scene to source and revises from feedback without overwriting prior versions.
+Validate novel-to-screenplay adaptation as a separate flow. It covers source import, segmentation, Story Bible retrieval, adaptation policy, scene generation, provenance and targeted regeneration.
+
+Each delivered text template has an end-to-end acceptance case covering a brief, a typed deliverable, review and a targeted revision that preserves prior versions. The adaptation case also traces a revised scene back to the selected source version and segment.
 
 ## M6 — Multimodal expansion
 
-Image, audio, music, video, storyboard, voice, cross-media pipelines through governed capabilities and Provider Tasks.
+Deliver independent comics, audio programs, music and short films, plus a cross-media example. These scenarios share governed image, audio, music, video, storyboard and voice capabilities. Integrations depend on stable Workflow, Artifact and Asset lifecycle, Feedback, and Provider Task governance. Text template delivery and the adaptation flow each have their own acceptance criteria.
 
-Exit: each modality has typed artifact schema, asset lifecycle, task reconciliation, usage accounting, safety review.
+Each modality has a typed artifact schema, asset lifecycle, task reconciliation, usage accounting and safety review.
 
 ## Prioritization
 

@@ -28,4 +28,4 @@ Review/approval changes business state to waiting_review. Python may checkpoint 
 
 ## MVP
 
-Use generic Workflow/Work Item primitives with a small fixed novel-adaptation workflow. Do not build a visual workflow designer before proving lifecycle primitives.
+Use generic Workflow and Work Item primitives with a small set of versioned [text scenario templates](../domain/text-creation-scenarios.md). Original workflows start from a Creative Brief. The adaptation workflow adds a selected source, adaptation policy and provenance review. Validate the lifecycle primitives before introducing a visual workflow designer.
