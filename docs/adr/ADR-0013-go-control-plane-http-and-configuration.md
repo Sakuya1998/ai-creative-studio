@@ -5,7 +5,7 @@
 
 ## Context
 
-The M1 Go service skeleton uses `net/http`, `http.ServeMux`, and a required `CONTROL_HTTP_ADDR` environment variable. The upcoming identity and internal APIs need route groups with different authentication and authorization middleware. The service currently has a single configuration source. [Go Control Plane](../../apps/control/README.md) ? [Internal API contract](../contracts/m0.3.8-internal-api-openapi.md)
+The initial M1 Go service skeleton used `net/http`, `http.ServeMux`, and a required `CONTROL_HTTP_ADDR` environment variable. The upcoming identity and internal APIs need route groups with different authentication and authorization middleware. The service currently has a single configuration source. [Go Control Plane](../../apps/control/README.md) ? [Internal API contract](../contracts/m0.3.8-internal-api-openapi.md)
 
 ## Decision
 
@@ -20,4 +20,4 @@ The M1 Go service skeleton uses `net/http`, `http.ServeMux`, and a required `CON
 
 ## Consequences
 
-Adopt Chi in a follow-up implementation change and record the pinned version and module checksums in `go.mod` and `go.sum`. Preserve the existing `/healthz` and `/readyz` behavior when switching routers. The M1 skeleton still uses `http.ServeMux` today.
+The M1 service uses Chi for `/healthz` and `/readyz`. Both probes support `GET` and `HEAD`. `go.mod` pins Chi and `go.sum` records its module checksums.
