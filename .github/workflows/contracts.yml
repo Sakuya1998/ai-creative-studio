@@ -33,20 +33,23 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version: "1.24.x"
+          go-version: "1.24.13"
+          cache-dependency-path: apps/control/go.sum
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.12.16"
           cache: "pip"
-          cache-dependency-path: apps/agent-engine/pyproject.toml
-      - name: Install contract validation dependencies
-        run: python -m pip install -e 'apps/agent-engine[dev]'
+          cache-dependency-path: apps/agent-engine/requirements.lock
+      - name: Install pinned Python contract dependencies
+        run: python -m pip install -r apps/agent-engine/requirements.lock
       - name: Validate JSON Schemas and fixtures
         run: make validate-contracts
       - name: Validate internal OpenAPI
         run: make validate-openapi
       - name: Run Go conformance tests
         run: make test-contracts-go
+      - name: Verify Go module checksums
+        run: make verify-go-modules
       - name: Run Python contract model tests
         run: cd apps/agent-engine && PYTHONPATH=src pytest -q
       - name: Detect Go/Python event model drift

@@ -19,7 +19,8 @@
 - [M0.3.8 Tool / Workspace / Memory OpenAPI and Security Conformance](m0.3.8-internal-api-openapi.md)
 - [M0.3.9 RocketMQ Topology and Operations](m0.3.9-rocketmq-topology-and-operations.md)
 - [M0.3.10 Cross-Language Semantic Conformance](m0.3.10-cross-language-semantic-conformance.md)
+- [M0.3.11 Reproducible Dependency Validation](m0.3.11-reproducible-dependencies.md)
 
 ## Executable schemas and API specifications
 
-JSON Schema and shared fixtures live under packages/contracts/; internal HTTP APIs are specified by [OpenAPI 3.1](../../packages/contracts/openapi/control-plane-internal-v1.yaml). Shared semantic scenarios are consumed by both Go and Python test suites. They are machine-readable sources of truth; prose documents explain semantics and rationale.
+JSON Schema and shared fixtures live under packages/contracts/; internal HTTP APIs are specified by [OpenAPI 3.1](../../packages/contracts/openapi/control-plane-internal-v1.yaml). Shared semantic scenarios are consumed by both Go and Python test suites. Build inputs are pinned by the Go checksum file and Python requirements lock.

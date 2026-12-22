@@ -29,10 +29,12 @@ Completed increments:
 - M0.3.8 Tool/Workspace/Memory OpenAPI 3.1, scoped security context, error model and request-context fixtures.
 - M0.3.9 RocketMQ logical topics, tags, consumer groups, message groups, retry/DLQ/replay semantics and ADR-0004 deferral.
 - M0.3.10 shared Go/Python semantic scenarios for resume, cancellation, stale fencing, artifact proposal and duplicate delivery.
+- M0.3.11 Go checksums, exact-version Python dependency inputs and pinned CI toolchains.
 
 Remaining M0.3 work:
-- Reproducible dependency lockfiles and hosted CI verification.
-- Database-backed concurrent delivery/fencing and RocketMQ compatibility PoCs are explicit M1 prerequisites, not M0 claims.
+- Hosted clean-checkout CI must pass all validation, Go/Python tests and drift checks.
+- Python package artifact hashes / hash-enforced installation remain supply-chain hardening.
+- Database-backed concurrency tests and RocketMQ compatibility PoC are explicit M1 prerequisites, not M0 claims.
 
 ### M0 exit criteria
 
