@@ -158,11 +158,11 @@ jobs:
       - name: Go dependency license inventory
         continue-on-error: true
         working-directory: legacy/apps/control
-        run: go run github.com/google/go-licenses@latest report ./... > /tmp/go-licenses.csv
+        run: go run github.com/google/go-licenses@latest report --ignore github.com/Sakuya1998/ai-content-platform/apps/control ./... > /tmp/go-licenses.csv
       - name: Python dependency license inventory
         if: always()
         working-directory: legacy/apps/runtime
-        run: uv tool run pip-licenses --format=json --output-file /tmp/python-licenses.json
+        run: uv tool run pip-licenses --python .venv/bin/python --format=json --output-file /tmp/python-licenses.json
       - name: Upload dependency license inventories
         if: always()
         uses: actions/upload-artifact@v4

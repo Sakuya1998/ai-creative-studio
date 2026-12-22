@@ -1,15 +1,16 @@
 # M0 Acceptance Report — Architecture Foundation
 
 Date: 2026-12-22  
-Target repository: https://github.com/Sakuya1998/ai-creative-studio
+Target repository: https://github.com/Sakuya1998/ai-creative-studio  
+Legacy source: https://github.com/Sakuya1998/ai-content-platform@8689bf262d59c743753af14175e40df5623dc258
 
-## Executive result
+## Executive decision
 
-**M0 architecture and contract deliverables are complete. Legacy code-reuse authorization is confirmed. Formal M0 exit remains BLOCKED by pinned-revision legacy execution and automated security/dependency evidence.**
+**M0 is accepted as the Architecture Foundation milestone.** Product architecture, ownership boundaries, ADR governance and M0.3 executable contracts are complete. The legacy audit is also complete and has produced explicit component-level migration exclusions and security remediation gates.
 
-This distinction is intentional: the new repository's contract conformance workflow passed, but that does not prove the legacy source repository builds or that its third-party dependencies and assets have passed compliance/security review.
+M0 acceptance does **not** certify that the legacy repository is production-buildable or that every legacy component is suitable for reuse. M1 may proceed using the clean target architecture. Legacy assets may be ported only when they pass the per-component gates in the migration plan.
 
-## 1. Passed
+## 1. Passed — target repository
 
 | Area | Evidence | Result |
 |---|---|---|
@@ -19,49 +20,71 @@ This distinction is intentional: the new repository's contract conformance workf
 | Contract freeze | M0.3.1–M0.3.11, schemas, fixtures, OpenAPI, messaging semantics, shared scenarios | Passed as contract assets |
 | JSON Schema | 23 positive/negative checks | Passed |
 | OpenAPI | 10 operations parsed; local references resolved | Passed |
-| Go conformance | go test ./... | Passed |
-| Go dependency integrity | go mod verify | Passed |
-| Python conformance | 27 tests | Passed |
+| Go contract tests | Target repository `go test ./...` | Passed |
+| Go dependency integrity | Target repository `go mod verify` | Passed |
+| Python contract tests | 27 tests | Passed |
 | Cross-language drift | 29 schema payload fields represented in Go and Python | Passed |
-| Target clean-checkout CI | GitHub Actions run 50958085032 at commit 097304d5a9853fe0add9a2341505b48ba5299bb6 | Passed |
+| Target clean-checkout CI | [Run 50961045950](https://github.com/Sakuya1998/ai-creative-studio/actions/runs/50961045950) | Passed |
 
-The workflow was executed with Go 1.24.13 and CPython 3.12.16. The run's success is scoped to the target repository's current contract test suite.
+The target contract workflow used Go 1.24.13 and CPython 3.12.16. This evidence applies to the target contract suite, not to the legacy repository.
 
-Historical CI evidence: the legacy repository's Actions run [40811961580](https://github.com/Sakuya1998/ai-content-platform/actions/runs/40811961580) for the exact pinned SHA ended in failure. The available API response did not expose job-level logs, so the root cause is not attributed to that run. The static source inspection independently identified the CI path mismatch and invalid Python syntax described in the audit.
+## 2. Passed — M0.2 audit deliverables
 
-## 2. M0.2 audit completed, execution gates blocked
+- Pinned and inventoried the complete legacy tree at `8689bf262d59c743753af14175e40df5623dc258`.
+- Mapped Go modules, 73 OpenAPI route entries, principal control/runtime SQL domains and event concepts.
+- Produced component-level reuse/refactor/rebuild/retire decisions.
+- Owner explicitly authorized reuse of legacy source, tests, prompts, schemas/contracts and migration assets on 2026-12-22. See [reuse authorization](../migration/legacy-reuse-authorization.md).
+- Ran a dedicated hosted validation workflow against the exact pinned revision: [Run 50961326604](https://github.com/Sakuya1998/ai-creative-studio/actions/runs/50961326604).
 
-Completed:
-- Pinned legacy source at ai-content-platform@8689bf262d59c743753af14175e40df5623dc258.
-- Verified complete source tree and inventoried Go, Python, SQL migrations, tests and deployment assets.
-- Mapped Go modules, public API route families, principal control/runtime SQL domains and event concepts to target contracts.
-- Recorded component-level reuse/refactor/rebuild/retire decisions.
-- Completed static security/dependency/license review.
+## 3. Legacy validation findings — migration gates, not hidden passes
 
-Owner authorization: **confirmed on 2026-12-22**. The owner explicitly authorized reuse of legacy code, tests, prompts, schemas/contracts and migration assets. See [authorization record](../migration/legacy-reuse-authorization.md).
+| Check | Actual result | Migration consequence |
+|---|---|---|
+| Go module verification | Passed | go.mod/go.sum are internally verifiable |
+| Go race tests / vet | Failed: imports reference absent `internal/modules/project/memory` | Do not port the legacy Go project/memory module as a working subsystem; rebuild behind target Memory API |
+| Python dependency installation | Passed with locked uv environment | Lock can be resolved on Python 3.14 |
+| Python strict source compilation | Passed on Python 3.14.11 | No syntax blocker for declared Python >=3.14; old comma-separated except syntax is valid for the declared runtime |
+| Ruff | Passed | Lint is clean under the legacy Ruff configuration |
+| Architecture boundary checker | Passed | Existing static boundary rules pass |
+| Python pytest | Failed during collection: 19 errors, caused by missing `agent_runtime.workflows.novel.memory` imports | Novel memory package is incomplete at this revision; rebuild it against Go Memory/Workspace contracts |
+| Docker Compose config | Passed | Compose YAML parses |
+| Runtime image | Failed: `apps/runtime/Dockerfile` is absent | Rebuild runtime image in target repository |
+| Control image | Failed: missing Go project/memory package | Do not port as a working service |
+| Go govulncheck | Completed with no reported Go vulnerability findings | Go dependency source scan did not report known vulnerabilities |
+| Python pip-audit | Found 18 advisory records across 6 packages | Upgrade affected packages before reusing those dependency versions; details in security review |
+| Source SBOM | Generated successfully, CycloneDX JSON, 95,601 bytes | SBOM evidence retained as workflow artifact |
+| Gitleaks | Four historical generic-api-key matches, manually reviewed as sample/test placeholders | No live credential was confirmed; do not copy secrets or production .env files |
+| Dependency license inventory | Go inventory needs first-party exclusion; first Python attempt used an empty tool environment | Corrected inventory command is committed for a rerun; no complete license-compliance claim is made yet |
 
-Remaining external validation gates before selecting components for migration:
-1. **Legacy build/test execution:** run Go tests/vet, Python compile/lint/tests, container build and clean-checkout validation against the pinned legacy checkout.
-2. **Automated security/dependency review:** produce SBOM, dependency vulnerability/license reports and secret-scan results; remediate or explicitly accept findings.
-3. **Third-party/public distribution review:** preserve third-party notices and confirm repository-level license text before public redistribution.
+Python vulnerability findings:
+- `urllib3 2.7.0`: 3 advisory records; fix 2.8.0.
+- `certifi 2026.7.22`: 2 records; fix 2026.10.18.
+- `langgraph-sdk 0.4.2`: 2 records; fixes 0.4.4 / 0.4.6.
+- `opentelemetry-api 1.44.0`: 2 records; fixes 1.45.1 / 1.45.2.
+- `orjson 3.12.0`: 6 records; pip-audit did not report a fix version.
+- `setuptools 84.0.0`: 1 record; fix 84.1.0.
 
-Owner: Platform Engineering. The authorization permits reuse of owner-owned assets; it does not certify that every legacy component is suitable to migrate.
+These are 18 advisory records, not necessarily 18 distinct CVEs. Do not carry the vulnerable locked versions into the target dependency set without remediation and a fresh audit.
 
-## 3. Deferred to later milestones
+## 4. Deferred to later milestones
 
 | Item | Status | Owner / gate |
 |---|---|---|
-| RocketMQ server/client compatibility, FIFO/message-group, retry/DLQ and fault-injection PoC | Deferred, not an M0 claim | Platform Engineering; M1 prerequisite under ADR-0004 |
+| RocketMQ server/client compatibility, FIFO/message-group, retry/DLQ and fault-injection PoC | Deferred | Platform Engineering; M1 prerequisite under ADR-0004 |
 | Concrete S3-compatible storage vendor/topology | Deferred | Platform Engineering; M1 evaluation |
 | Deep Agents/LangGraph exact production version matrix and checkpoint adapter compatibility | Deferred | Agent Engine; M3 implementation gate |
 | Database-backed concurrent Inbox/Outbox and fencing tests | Deferred | Go Platform; M1 |
 | Hash-enforced Python package installation | Deferred hardening | Platform Engineering |
+| Third-party license inventory and public redistribution license decision | Open compliance gate | Platform Engineering / Repository Owner |
+| Python dependency vulnerability remediation | Open migration gate | Agent Engine / Platform Engineering |
 
-## 4. Formal exit decision
+## 5. Formal M0 exit decision
 
 - M0.1 Product & Architecture Baseline: **Passed**.
-- M0.2 Legacy Repository Audit: **Passed as a static audit; external execution/legal/security gates remain blocked**.
-- M0.3 Contract Freeze: **Passed for contract assets and target CI evidence**.
-- Overall M0: **Conditionally complete in design scope; owner authorization is resolved, while legacy execution and automated security/dependency evidence remain open.**
+- M0.2 Legacy Repository Audit: **Passed as an audit**, including executable validation and explicit failure classification.
+- M0.3 Contract Freeze: **Passed**; target hosted contract CI passed.
+- Overall M0: **Accepted**.
 
-M0 does not mean production Go services, Python runtime, database migrations, RocketMQ infrastructure, object storage, or multimodal generation have been implemented. Those belong to M1 and later.
+M1 can begin on the clean target baseline. Legacy components with failed tests/builds or unresolved security/license issues are excluded until repaired or rebuilt. No legacy SQL migration is applied as the target database baseline.
+
+M0 does not mean production Go services, Python Agent runtime, database migrations, RocketMQ infrastructure, object storage or multimodal generation have been implemented. Those belong to M1 and later.
