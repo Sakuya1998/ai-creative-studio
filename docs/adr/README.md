@@ -16,6 +16,7 @@ ADRs record context, alternatives, decisions, consequences and status. The accep
 | 0010 | Provider governance and task lifecycle | **Accepted** |
 | 0011 | Feedback and Generation Attempt lineage | **Accepted** |
 | 0012 | Source/Derived Work provenance | **Accepted** |
+| [0013](ADR-0013-go-control-plane-http-and-configuration.md) | Go Control Plane HTTP routing and configuration | **Accepted ? M1** |
 
 M0.3 normative contracts:
 - Agent Execution v1
