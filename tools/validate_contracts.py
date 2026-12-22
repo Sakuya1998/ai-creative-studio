@@ -33,14 +33,13 @@ def main() -> int:
         ("agent.execution.requested.v1.schema.json", FIXTURES / "agent.execution.requested.v1"),
         ("agent.execution.event.v1.schema.json", FIXTURES / "agent.execution.event.v1"),
         ("agent.session.checkpoint.v1.schema.json", FIXTURES / "agent.session.checkpoint.v1"),
+        ("internal-capability-request.v1.schema.json", FIXTURES / "internal-capability-request.v1"),
     ]
     count = 0
     failures: list[str] = []
-    validators: dict[str, Draft202012Validator] = {}
 
     for schema_name, fixture_dir in checks:
         check = validator(schema_name)
-        validators[schema_name] = check
         for path in sorted(fixture_dir.glob("valid-*.json")):
             errors = sorted(check.iter_errors(load(path)), key=lambda err: list(err.path))
             if errors:
@@ -52,18 +51,22 @@ def main() -> int:
                 count += 1
 
         for path in sorted(fixture_dir.glob("invalid-*.json")):
-            errors = list(check.iter_errors(load(path)))
-            if path.name == "invalid-thread-mismatch.json":
-                if errors:
-                    failures.append(f"{path.relative_to(ROOT)}: schema must leave cross-field identity to typed validation")
-                else:
-                    count += 1
-            elif not errors:
+            instance = load(path)
+            errors = list(check.iter_errors(instance))
+            semantic_errors = []
+            if schema_name == "internal-capability-request.v1.schema.json":
+                context = instance.get("context", {})
+                resource = instance.get("resource", {})
+                if context.get("tenant_id") != resource.get("tenant_id"):
+                    semantic_errors.append("context/resource tenant mismatch")
+                if context.get("workspace_id") != resource.get("workspace_id"):
+                    semantic_errors.append("context/resource workspace mismatch")
+            if not errors and not semantic_errors:
                 failures.append(f"{path.relative_to(ROOT)}: invalid fixture was unexpectedly accepted")
             else:
                 count += 1
 
-    event_check = validators["agent.execution.event.v1.schema.json"]
+    event_check = validator("agent.execution.event.v1.schema.json")
     valid_event = load(FIXTURES / "agent.execution.event.v1" / "valid-progressed.json")
     for label, mutate in [
         ("missing event_sequence", lambda item: item["payload"].pop("event_sequence")),

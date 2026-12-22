@@ -1,9 +1,9 @@
 SHELL := /bin/bash
 
-.PHONY: help fmt lint test validate validate-contracts check-contract-drift test-contracts-go test-contracts-python test-contracts
+.PHONY: help fmt lint test validate validate-contracts validate-openapi check-contract-drift test-contracts-go test-contracts-python test-contracts
 
 help:
-	@printf "%s\n" "Targets:" "  validate              Validate repository structure and required architecture docs" "  validate-contracts    Validate JSON contract schemas and fixtures" "  check-contract-drift  Compare event schema fields with Go/Python typed models" "  test-contracts-go     Run Go contract conformance tests" "  test-contracts-python Run Python contract conformance tests" "  test-contracts        Run all contract validation and conformance checks"
+	@printf "%s\n" "Targets:" "  validate              Validate repository structure and required architecture docs" "  validate-contracts    Validate JSON contract schemas and fixtures" "  validate-openapi      Parse and validate internal OpenAPI references" "  check-contract-drift  Compare event schema fields with Go/Python typed models" "  test-contracts-go     Run Go contract conformance tests" "  test-contracts-python Run Python contract conformance tests" "  test-contracts        Run all contract validation and conformance checks"
 
 validate:
 	@test -f README.md
@@ -19,6 +19,9 @@ validate:
 validate-contracts:
 	python tools/validate_contracts.py
 
+validate-openapi:
+	python tools/validate_openapi.py
+
 check-contract-drift:
 	PYTHONPATH=apps/agent-engine/src python tools/check_contract_drift.py
 
@@ -28,4 +31,4 @@ test-contracts-go:
 test-contracts-python:
 	cd apps/agent-engine && python -m pip install -e '.[dev]' && PYTHONPATH=src pytest -q
 
-test-contracts: validate-contracts test-contracts-go test-contracts-python check-contract-drift
+test-contracts: validate-contracts validate-openapi test-contracts-go test-contracts-python check-contract-drift

@@ -26,9 +26,9 @@ Completed increments:
 - M0.3.5 typed event models and schema/model drift detection.
 - M0.3.6 deterministic Go event-ingestion reducer and reliability semantics.
 - M0.3.7 durable Inbox/Outbox persistence contract and PostgreSQL ownership ADR.
+- M0.3.8 Tool/Workspace/Memory OpenAPI 3.1, scoped security context, error model and request-context fixtures.
 
 Remaining M0.3 work:
-- Tool/Workspace/Memory OpenAPI and security conformance fixtures.
 - RocketMQ topology, message groups, retries, DLQ and operational replay contract; ADR-0004 decision.
 - Semantic contract drift detection and executable state-transition/concurrency test matrix.
 - End-to-end contract scenarios for resume, cancellation, stale fencing, artifact proposal and duplicate delivery.

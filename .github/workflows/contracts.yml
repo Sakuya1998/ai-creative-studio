@@ -7,6 +7,7 @@ on:
       - "apps/control/**"
       - "apps/agent-engine/**"
       - "tools/validate_contracts.py"
+      - "tools/validate_openapi.py"
       - "tools/check_contract_drift.py"
       - "Makefile"
       - ".github/workflows/contracts.yml"
@@ -16,6 +17,7 @@ on:
       - "apps/control/**"
       - "apps/agent-engine/**"
       - "tools/validate_contracts.py"
+      - "tools/validate_openapi.py"
       - "tools/check_contract_drift.py"
       - "Makefile"
       - ".github/workflows/contracts.yml"
@@ -39,6 +41,8 @@ jobs:
           cache-dependency-path: apps/agent-engine/pyproject.toml
       - name: Validate JSON Schemas and fixtures
         run: make validate-contracts
+      - name: Validate internal OpenAPI
+        run: make validate-openapi
       - name: Run Go conformance tests
         run: make test-contracts-go
       - name: Install and test Python contract models

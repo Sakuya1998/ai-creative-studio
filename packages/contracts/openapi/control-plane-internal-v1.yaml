@@ -1,0 +1,367 @@
+openapi: 3.1.0
+info:
+  title: AI Creative Studio Internal Control Plane API
+  version: 1.0.0
+  description: Private Go-owned APIs for the Python Agent Engine. Every operation re-authorizes workload and execution context.
+servers:
+  - url: https://control.internal
+    description: Private service network only
+security:
+  - serviceBearer: []
+    executionContext: []
+paths:
+  /internal/v1/tool-invocations:
+    post:
+      operationId: invokeTool
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+        - $ref: '#/components/parameters/Traceparent'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ToolInvocationRequest' }
+      responses:
+        '202': { description: Accepted or running, content: { application/json: { schema: { $ref: '#/components/schemas/ToolInvocation' } } } }
+        '200': { description: Completed idempotent replay, content: { application/json: { schema: { $ref: '#/components/schemas/ToolInvocation' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/RateLimited' }
+    get:
+      operationId: getToolInvocation
+      parameters:
+        - { in: query, name: invocation_id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Invocation, content: { application/json: { schema: { $ref: '#/components/schemas/ToolInvocation' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /internal/v1/tool-invocations/{invocation_id}:cancel:
+    post:
+      operationId: cancelToolInvocation
+      parameters:
+        - { $ref: '#/components/parameters/InvocationId' }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CancelRequest' }
+      responses:
+        '202': { description: Cancellation accepted }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+  /internal/v1/workspace/objects:resolve:
+    post:
+      operationId: resolveWorkspaceObject
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WorkspaceResolveRequest' }
+      responses:
+        '200': { description: Short-lived scoped capability, content: { application/json: { schema: { $ref: '#/components/schemas/WorkspaceCapability' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /internal/v1/workspace/objects:
+    post:
+      operationId: registerWorkspaceObject
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WorkspaceObjectRegisterRequest' }
+      responses:
+        '201': { description: Registered metadata, content: { application/json: { schema: { $ref: '#/components/schemas/WorkspaceObject' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /internal/v1/workspace/objects/{object_id}:
+    get:
+      operationId: getWorkspaceObject
+      parameters:
+        - { in: path, name: object_id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Metadata only, content: { application/json: { schema: { $ref: '#/components/schemas/WorkspaceObject' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /internal/v1/memory:search:
+    post:
+      operationId: searchMemory
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MemorySearchRequest' }
+      responses:
+        '200': { description: Scoped matches, content: { application/json: { schema: { $ref: '#/components/schemas/MemorySearchResponse' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /internal/v1/memory:propose:
+    post:
+      operationId: proposeMemory
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MemoryProposalRequest' }
+      responses:
+        '202': { description: Proposal pending Go policy review, content: { application/json: { schema: { $ref: '#/components/schemas/MemoryProposal' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /internal/v1/memory:feedback:
+    post:
+      operationId: feedbackMemory
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/MemoryFeedbackRequest' }
+      responses:
+        '202': { description: Feedback receipt, content: { application/json: { schema: { $ref: '#/components/schemas/MemoryProposal' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /internal/v1/memory/{memory_id}:
+    get:
+      operationId: getMemory
+      parameters:
+        - { in: path, name: memory_id, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200': { description: Authorized memory record, content: { application/json: { schema: { $ref: '#/components/schemas/MemoryRecord' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+components:
+  securitySchemes:
+    serviceBearer:
+      type: http
+      scheme: bearer
+      bearerFormat: short-lived workload JWT
+      description: Audience-bound service identity token, never a user API key or provider credential.
+    executionContext:
+      type: apiKey
+      in: header
+      name: X-Execution-Context
+      description: Signed short-lived Go-issued claims binding tenant, workspace, project, job, session, assignment, expiry and fencing token.
+  parameters:
+    IdempotencyKey:
+      in: header
+      name: Idempotency-Key
+      required: true
+      schema: { type: string, minLength: 16, maxLength: 128 }
+    Traceparent:
+      in: header
+      name: traceparent
+      required: false
+      schema: { type: string, maxLength: 128 }
+    InvocationId:
+      in: path
+      name: invocation_id
+      required: true
+      schema: { type: string, format: uuid }
+  responses:
+    BadRequest:
+      description: Malformed request
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Unauthorized:
+      description: Missing, invalid, expired or wrong-audience identity
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Forbidden:
+      description: Valid identity but capability or resource scope denied
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    NotFound:
+      description: Resource absent or intentionally undisclosed
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Conflict:
+      description: Idempotency or state conflict
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    Unprocessable:
+      description: Schema, policy or resource constraints failed
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+    RateLimited:
+      description: Quota or rate limit exceeded
+      content: { application/json: { schema: { $ref: '#/components/schemas/Error' } } }
+  schemas:
+    ExecutionContext:
+      type: object
+      additionalProperties: false
+      required: [tenant_id, workspace_id, project_id, job_id, execution_id, agent_session_id, agent_assignment_id, fencing_token, correlation_id, deadline_at]
+      properties:
+        tenant_id: { type: string, format: uuid }
+        workspace_id: { type: string, format: uuid }
+        project_id: { type: string, format: uuid }
+        job_id: { type: string, format: uuid }
+        execution_id: { type: string, format: uuid }
+        agent_session_id: { type: string, format: uuid }
+        agent_assignment_id: { type: string, format: uuid }
+        fencing_token: { type: integer, minimum: 1 }
+        correlation_id: { type: string, format: uuid }
+        deadline_at: { type: string, format: date-time }
+    ToolInvocationRequest:
+      type: object
+      additionalProperties: false
+      required: [context, invocation_id, tool_id, tool_version_id, grant_id, input_schema_version, input]
+      properties:
+        context: { $ref: '#/components/schemas/ExecutionContext' }
+        invocation_id: { type: string, format: uuid }
+        tool_id: { type: string, format: uuid }
+        tool_version_id: { type: string, format: uuid }
+        grant_id: { type: string, format: uuid }
+        input_schema_version: { type: string, minLength: 1, maxLength: 64 }
+        input: { type: object }
+    ToolInvocation:
+      type: object
+      additionalProperties: false
+      required: [invocation_id, status, created_at]
+      properties:
+        invocation_id: { type: string, format: uuid }
+        status: { type: string, enum: [accepted, running, succeeded, failed, cancelled] }
+        output: {}
+        result_ref: { type: string, format: uri }
+        error: { $ref: '#/components/schemas/Error' }
+        usage: { type: object, additionalProperties: true }
+        side_effect_refs: { type: array, items: { type: string }, maxItems: 100 }
+        created_at: { type: string, format: date-time }
+    CancelRequest:
+      type: object
+      additionalProperties: false
+      required: [context, reason]
+      properties:
+        context: { $ref: '#/components/schemas/ExecutionContext' }
+        reason: { type: string, minLength: 1, maxLength: 512 }
+    WorkspaceResolveRequest:
+      type: object
+      additionalProperties: false
+      required: [context, object_id, operation, max_bytes]
+      properties:
+        context: { $ref: '#/components/schemas/ExecutionContext' }
+        object_id: { type: string, format: uuid }
+        operation: { type: string, enum: [read, write] }
+        max_bytes: { type: integer, minimum: 1, maximum: 104857600 }
+        allowed_mime_types: { type: array, minItems: 1, maxItems: 32, items: { type: string, maxLength: 127 } }
+    WorkspaceCapability:
+      type: object
+      additionalProperties: false
+      required: [capability, object_id, operation, expires_at, max_bytes]
+      properties:
+        capability: { type: string, minLength: 32, maxLength: 8192 }
+        object_id: { type: string, format: uuid }
+        operation: { type: string, enum: [read, write] }
+        expires_at: { type: string, format: date-time }
+        max_bytes: { type: integer, minimum: 1 }
+        content_type: { type: string, maxLength: 127 }
+    WorkspaceObjectRegisterRequest:
+      type: object
+      additionalProperties: false
+      required: [context, upload_intent_id, checksum_sha256, size_bytes, content_type]
+      properties:
+        context: { $ref: '#/components/schemas/ExecutionContext' }
+        upload_intent_id: { type: string, format: uuid }
+        checksum_sha256: { type: string, pattern: '^[a-f0-9]{64}$' }
+        size_bytes: { type: integer, minimum: 0, maximum: 104857600 }
+        content_type: { type: string, maxLength: 127 }
+    WorkspaceObject:
+      type: object
+      additionalProperties: false
+      required: [object_id, tenant_id, workspace_id, size_bytes, content_type, checksum_sha256, created_at]
+      properties:
+        object_id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        workspace_id: { type: string, format: uuid }
+        size_bytes: { type: integer, minimum: 0 }
+        content_type: { type: string }
+        checksum_sha256: { type: string, pattern: '^[a-f0-9]{64}$' }
+        version: { type: string }
+        created_at: { type: string, format: date-time }
+    MemorySearchRequest:
+      type: object
+      additionalProperties: false
+      required: [context, query, scope, allowed_memory_types, top_k, token_budget]
+      properties:
+        context: { $ref: '#/components/schemas/ExecutionContext' }
+        query: { type: string, minLength: 1, maxLength: 8000 }
+        scope: { type: string, enum: [user, workspace, project, agent-session] }
+        allowed_memory_types: { type: array, minItems: 1, maxItems: 32, uniqueItems: true, items: { type: string, minLength: 1, maxLength: 64 } }
+        top_k: { type: integer, minimum: 1, maximum: 50 }
+        token_budget: { type: integer, minimum: 1, maximum: 16000 }
+        as_of: { type: string, format: date-time }
+    MemorySearchResponse:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items: { type: array, maxItems: 50, items: { $ref: '#/components/schemas/MemoryRecord' } }
+    MemoryProposalRequest:
+      type: object
+      additionalProperties: false
+      required: [context, scope, memory_type, content, source_refs, rationale]
+      properties:
+        context: { $ref: '#/components/schemas/ExecutionContext' }
+        scope: { type: string, enum: [user, workspace, project, agent-session, task] }
+        memory_type: { type: string, minLength: 1, maxLength: 64 }
+        content: { type: string, minLength: 1, maxLength: 16000 }
+        source_refs: { type: array, minItems: 1, maxItems: 32, items: { type: string, minLength: 1, maxLength: 512 } }
+        rationale: { type: string, minLength: 1, maxLength: 2000 }
+        requested_expiry: { type: string, format: date-time }
+    MemoryFeedbackRequest:
+      type: object
+      additionalProperties: false
+      required: [context, memory_id, feedback]
+      properties:
+        context: { $ref: '#/components/schemas/ExecutionContext' }
+        memory_id: { type: string, format: uuid }
+        feedback: { type: string, enum: [helpful, not_helpful, outdated, incorrect] }
+        comment: { type: string, maxLength: 2000 }
+    MemoryProposal:
+      type: object
+      additionalProperties: false
+      required: [proposal_id, status, created_at]
+      properties:
+        proposal_id: { type: string, format: uuid }
+        status: { type: string, enum: [pending_review, accepted, rejected] }
+        created_at: { type: string, format: date-time }
+    MemoryRecord:
+      type: object
+      additionalProperties: false
+      required: [memory_id, scope, memory_type, content, source_refs, trust_level, created_at]
+      properties:
+        memory_id: { type: string, format: uuid }
+        scope: { type: string, enum: [user, workspace, project, agent-session, task] }
+        memory_type: { type: string }
+        content: { type: string }
+        source_refs: { type: array, items: { type: string } }
+        confidence: { type: number, minimum: 0, maximum: 1 }
+        trust_level: { type: string, enum: [user_confirmed, source_verified, agent_inferred, untrusted] }
+        created_at: { type: string, format: date-time }
+        expires_at: { type: string, format: date-time }
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message, request_id, retryable]
+      properties:
+        code:
+          type: string
+          enum: [INVALID_ARGUMENT, UNAUTHENTICATED, PERMISSION_DENIED, TENANT_SCOPE_MISMATCH, RESOURCE_SCOPE_MISMATCH, GRANT_EXPIRED, GRANT_REVOKED, FENCING_TOKEN_STALE, IDEMPOTENCY_CONFLICT, SCHEMA_VERSION_UNSUPPORTED, RESOURCE_NOT_FOUND, QUOTA_EXCEEDED, RATE_LIMITED, DEADLINE_EXCEEDED, INVALID_STATE, CONTENT_POLICY_REJECTED, INTERNAL]
+        message: { type: string, maxLength: 1024 }
+        request_id: { type: string, format: uuid }
+        retryable: { type: boolean }
+        details: { type: object, additionalProperties: true }
+        retry_after_ms: { type: integer, minimum: 0 }

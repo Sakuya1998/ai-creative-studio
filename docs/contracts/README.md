@@ -16,7 +16,8 @@
 - [M0.3.5 Event Typed Models and Contract Drift Detection](m0.3.5-event-typed-models.md)
 - [M0.3.6 Event Ingestion Reliability](m0.3.6-event-ingestion-reliability.md)
 - [M0.3.7 Transactional Inbox / Outbox Persistence Contract](m0.3.7-inbox-outbox-persistence.md)
+- [M0.3.8 Tool / Workspace / Memory OpenAPI and Security Conformance](m0.3.8-internal-api-openapi.md)
 
-## Executable schemas
+## Executable schemas and API specifications
 
-JSON Schema and shared fixtures live under `packages/contracts/`. They are the machine-readable source of truth; prose documents explain semantics and rationale. Go and Python validators consume the same schema/fixture set.
+JSON Schema and shared fixtures live under packages/contracts/; internal HTTP APIs are specified by [OpenAPI 3.1](../../packages/contracts/openapi/control-plane-internal-v1.yaml). They are machine-readable sources of truth; prose documents explain semantics and rationale. Go and Python validators consume the shared schema/fixture set. OpenAPI linting is a separate validation gate.
