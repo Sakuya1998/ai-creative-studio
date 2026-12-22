@@ -1,0 +1,431 @@
+{
+  "source_revision": "8689bf262d59c743753af14175e40df5623dc258",
+  "lock_sha256": {
+    "legacy": "bc313784e67f7fb555aadc12220ecabdef240c5ed977854e9a0576fd67023de8",
+    "issue_3_candidate": "f2f04c1497d42663bd5d564667c5288e64d0fd5af561cc52b747729579b8e58d"
+  },
+  "go": [
+    {
+      "purl": "pkg:golang/github.com/apache/rocketmq-clients/golang/v5@v5.1.4",
+      "module_checksum": "h1:fGUbM4wpf3G/4UKxpQq7zg1h8eQdCpwcgxvChFJnr+I=",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      ],
+      "upstream_notice": {
+        "repository": "https://github.com/apache/rocketmq-clients",
+        "revision": "5ef95b88f0119dd644c4d3f6d87c58036c9ecb23",
+        "path": "NOTICE",
+        "sha256": "78e4f7d9af56ffeded66ec27a83b519299e0d809558f971088822fb6b5f48f4c"
+      }
+    },
+    {
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2@v1.47.2",
+      "module_checksum": "h1:4vrR4S7MUdvPiv/fxlYI/FaZCgwKuir2LpXxwCUtwWY=",
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "NOTICE.txt",
+          "sha256": "a6e830174d62dafad3a718384772ea1f4c0e27989f050932dc442a5e3ddad080"
+        },
+        {
+          "path": "internal/sync/singleflight/LICENSE",
+          "sha256": "f5122de47ce62d57dcd3e57cdf778ceacc3a847645de3332fea58903def93ecb"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/credentials@v1.20.8",
+      "module_checksum": "h1:ibO101be+3jJOMBCJphBXzXm9UzIq+zxr8plM2V3FHw=",
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:golang/github.com/aws/aws-sdk-go-v2/service/s3@v1.114.2",
+      "module_checksum": "h1:BOB0aJVVaZzjOz7czfgrEJNObTMvu+DEaBrNR+Up4VU=",
+      "files": [
+        {
+          "path": "LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:golang/github.com/aws/smithy-go@v1.28.4",
+      "module_checksum": "h1:vzBmFpcRUtotqGPfmnro2W2Pgg3mk103n9sZhNJY9YU=",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+        },
+        {
+          "path": "NOTICE",
+          "sha256": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+        },
+        {
+          "path": "internal/sync/singleflight/LICENSE",
+          "sha256": "f5122de47ce62d57dcd3e57cdf778ceacc3a847645de3332fea58903def93ecb"
+        },
+        {
+          "path": "transport/http/protocol/internal/json/internal/stdlib/LICENSE",
+          "sha256": "2d36597f7117c38b006835ae7f537487207d8ec407aa9d9980794b2030cbc067"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:golang/github.com/go-chi/chi/v5@v5.2.5",
+      "module_checksum": "h1:Eg4myHZBjyvJmAFjFvWgrqDTXFyOzjj7YIm3L3mu6Ug=",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "a2d51b7515acfaff2f7a88688650f2fc4fd99561383e72bba2305e3db59a1647"
+        }
+      ]
+    },
+    {
+      "purl": "pkg:golang/github.com/jackc/pgx/v5@v5.7.2",
+      "module_checksum": "h1:mLoDLV6sonKlvjIEsV56SkWNCnuNv531l94GaIzO+XI=",
+      "files": [
+        {
+          "path": "LICENSE",
+          "sha256": "467f95e074fe23079a5623ed652619682692041b8551da27e3c2ddb9659a1507"
+        }
+      ],
+      "sbom_hash_match": {
+        "path": "pgproto3/notice_response.go",
+        "sha256": "4b9071daf5f9975eb936c370200709bb7433862c5d4a32d21db65620133f4a8e"
+      }
+    }
+  ],
+  "python": [
+    {
+      "purl": "pkg:pypi/boto3@1.43.110",
+      "wheel": "boto3-1.43.110-py3-none-any.whl",
+      "wheel_sha256": "74b811e6def4b30d685d4539a9ead3796f0e03a2112f00134e0f5e583ad8b098",
+      "files": [
+        {
+          "path": "boto3-1.43.110.dist-info/LICENSE",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "boto3-1.43.110.dist-info/NOTICE",
+          "sha256": "04fb1e61484a7810f1ba09bb42bc01ca58c9af33927d7c5a21556e4c4d1c7fa4"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "legacy",
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/botocore@1.43.110",
+      "wheel": "botocore-1.43.110-py3-none-any.whl",
+      "wheel_sha256": "9f5ae5685b4d7129e32f6084ae8683d5857a1d60d77528b8da77bb53b9dff48f",
+      "files": [
+        {
+          "path": "botocore-1.43.110.dist-info/LICENSE.txt",
+          "sha256": "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+        },
+        {
+          "path": "botocore-1.43.110.dist-info/NOTICE",
+          "sha256": "1d1c5a6f3d68cb11f4fad1afa86a7450d0286f15c176ef0ea048f255b46d95b0"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "legacy",
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/certifi@2026.11.20",
+      "wheel": "certifi-2026.11.20-py3-none-any.whl",
+      "wheel_sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f",
+      "files": [
+        {
+          "path": "certifi-2026.11.20.dist-info/licenses/LICENSE",
+          "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/certifi@2026.7.22",
+      "wheel": "certifi-2026.7.22-py3-none-any.whl",
+      "wheel_sha256": "62f22742b58a1a33014a2b6b706588a8d7e2a88ae7bd1a6ebe8c992928483775",
+      "files": [
+        {
+          "path": "certifi-2026.7.22.dist-info/licenses/LICENSE",
+          "sha256": "e93716da6b9c0d5a4a1df60fe695b370f0695603d21f6f83f053e42cfc10caf7"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "legacy"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "wheel": "jsonschema-4.26.0-py3-none-any.whl",
+      "wheel_sha256": "d489f15263b8d200f8387e64b4c3a75f06629559fb73deb8fdfb525f2dab50ce",
+      "files": [
+        {
+          "path": "jsonschema-4.26.0.dist-info/licenses/COPYING",
+          "sha256": "4f92a015a13c4d1a040bef018aa13430b4f1bc73b41b16bb846c346766de7439"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "legacy",
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/langgraph@1.2.11",
+      "wheel": "langgraph-1.2.11-py3-none-any.whl",
+      "wheel_sha256": "8bab70de7b2d00b5300fb289bcf38d8b241400f3184c1e95e8ce706fb0e8686b",
+      "files": [
+        {
+          "path": "langgraph-1.2.11.dist-info/licenses/LICENSE",
+          "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "legacy",
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/langgraph-checkpoint@4.2.0",
+      "wheel": "langgraph_checkpoint-4.2.0-py3-none-any.whl",
+      "wheel_sha256": "0547fd228935a0b758865de3a3d6d7a2537c308895d0f9ab092ce9151b5da942",
+      "files": [
+        {
+          "path": "langgraph_checkpoint-4.2.0.dist-info/licenses/LICENSE",
+          "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "legacy",
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/langgraph-sdk@0.4.17",
+      "wheel": "langgraph_sdk-0.4.17-py3-none-any.whl",
+      "wheel_sha256": "e73b9e9bc5724fd721a39cfe7e4cb8f2d9660595e2c6eb59bb878d271e725561",
+      "files": [
+        {
+          "path": "langgraph_sdk-0.4.17.dist-info/licenses/LICENSE",
+          "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/langgraph-sdk@0.4.2",
+      "wheel": "langgraph_sdk-0.4.2-py3-none-any.whl",
+      "wheel_sha256": "75fa5096c1177ce39c847096a8fe3745ffd480ddb412995f836e9f5f884c43dd",
+      "files": [
+        {
+          "path": "langgraph_sdk-0.4.2.dist-info/licenses/LICENSE",
+          "sha256": "d9bb52f2e3540d60ff50d8f0f5b6ba649b7fd346948c4c3d086c8afb120763c7"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "legacy"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/langsmith@0.11.0",
+      "wheel": "langsmith-0.11.0-py3-none-any.whl",
+      "wheel_sha256": "e87a3929915936c066b3fa3283ec3f3f0013e2ef7f98a443a7fbe3fab8e784a3",
+      "files": [],
+      "native_files": [],
+      "lock_sources": [
+        "legacy"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/langsmith@0.18.2",
+      "wheel": "langsmith-0.18.2-py3-none-any.whl",
+      "wheel_sha256": "12085357910e4380220bb053cea2fa67269d11fe37fb2bfe2e3eb7c2740b8237",
+      "files": [
+        {
+          "path": "langsmith-0.18.2.dist-info/licenses/LICENSE",
+          "sha256": "b309deba813e5bef2c128236a105d0eb74197aaf4ede3861730bdc0e5c5edfbb"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/meteorjson@3.13.0",
+      "wheel": "meteorjson-3.13.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "wheel_sha256": "c8e024b2f490f69eae8cdcf7c1c6132bf832f091ff749b63e401daa60ae3312a",
+      "files": [
+        {
+          "path": "meteorjson-3.13.0.dist-info/licenses/LICENSE-APACHE",
+          "sha256": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+        },
+        {
+          "path": "meteorjson-3.13.0.dist-info/licenses/LICENSE-MIT",
+          "sha256": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+        },
+        {
+          "path": "meteorjson-3.13.0.dist-info/licenses/LICENSE-MPL-2.0",
+          "sha256": "66a3107d5ad6a058aab753eaac2047ccb2ed0e39465dd0fe5844da3e300d5172"
+        }
+      ],
+      "native_files": [
+        "meteorjson/meteorjson.cpython-314-x86_64-linux-gnu.so"
+      ],
+      "lock_sources": [
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/psycopg@3.3.6",
+      "wheel": "psycopg-3.3.6-py3-none-any.whl",
+      "wheel_sha256": "a1db9f7148b06a28606767efaca51fa6f9398c5c0a3810519be69d7000bdb631",
+      "files": [
+        {
+          "path": "psycopg-3.3.6.dist-info/licenses/LICENSE.txt",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "legacy",
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/psycopg-binary@3.3.6",
+      "wheel": "psycopg_binary-3.3.6-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+      "wheel_sha256": "31cd942c23f613276b81a6e6598cefa12960058b0f46e1e874b540c793f6aca5",
+      "files": [
+        {
+          "path": "psycopg_binary-3.3.6.dist-info/licenses/LICENSE.txt",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        }
+      ],
+      "native_files": [
+        "psycopg_binary/_psycopg.cpython-314-x86_64-linux-gnu.so",
+        "psycopg_binary/pq.cpython-314-x86_64-linux-gnu.so",
+        "psycopg_binary.libs/libcom_err-2abe824b.so.2.1",
+        "psycopg_binary.libs/libcrypt-bc2db45e.so.1",
+        "psycopg_binary.libs/libcrypto-2d1629ee.so.3",
+        "psycopg_binary.libs/libgssapi_krb5-497db0c6.so.2.2",
+        "psycopg_binary.libs/libk5crypto-b1f99d5c.so.3.1",
+        "psycopg_binary.libs/libkeyutils-dfe70bd6.so.1.5",
+        "psycopg_binary.libs/libkrb5-fcafa220.so.3.3",
+        "psycopg_binary.libs/libkrb5support-d0bcff84.so.0.1",
+        "psycopg_binary.libs/liblber-a44a5afb.so.2.0.200",
+        "psycopg_binary.libs/libldap-7c3a4b12.so.2.0.200",
+        "psycopg_binary.libs/libpcre-9513aab5.so.1.2.0",
+        "psycopg_binary.libs/libpq-e9b5c9ac.so.5.18",
+        "psycopg_binary.libs/libsasl2-84219a89.so.3.0.0",
+        "psycopg_binary.libs/libselinux-0922c95c.so.1",
+        "psycopg_binary.libs/libssl-8bd944e8.so.3"
+      ],
+      "lock_sources": [
+        "legacy",
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/psycopg-pool@3.3.3",
+      "wheel": "psycopg_pool-3.3.3-py3-none-any.whl",
+      "wheel_sha256": "9b9cd6a4fcec47a410f7e82d408540e7f77b478509e91b44c1a5457a13e5ff37",
+      "files": [
+        {
+          "path": "psycopg_pool-3.3.3.dist-info/licenses/LICENSE.txt",
+          "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "legacy",
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/rocketmq-python-client@5.1.2",
+      "wheel": "rocketmq_python_client-5.1.2-py3-none-any.whl",
+      "wheel_sha256": "b527020694cb6a91bb490b158a63c0b34e4b46b790dde2d435e4c5ba54a621f6",
+      "files": [
+        {
+          "path": "rocketmq_python_client-5.1.2.dist-info/licenses/LICENSE",
+          "sha256": "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b"
+        },
+        {
+          "path": "rocketmq_python_client-5.1.2.dist-info/licenses/NOTICE",
+          "sha256": "7d2cd974ad49938a1d1da59a5e3c62523a8882738890407addcdaccf8ebb6570"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "legacy",
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/s3transfer@0.19.2",
+      "wheel": "s3transfer-0.19.2-py3-none-any.whl",
+      "wheel_sha256": "d8168eccca828cbb2cd573675333f3bddd254313a9c42494b84c76b539e8ba25",
+      "files": [
+        {
+          "path": "s3transfer-0.19.2.dist-info/LICENSE.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        {
+          "path": "s3transfer-0.19.2.dist-info/NOTICE.txt",
+          "sha256": "d8354e0fa7fb762da7bc054a8a6774a0b310dfbbc78006393ee573a0e57612b5"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "legacy",
+        "issue_3_candidate"
+      ]
+    },
+    {
+      "purl": "pkg:pypi/tqdm@4.70.0",
+      "wheel": "tqdm-4.70.0-py3-none-any.whl",
+      "wheel_sha256": "7f585706bfddbdebf89daac705b2dfcc16890130727d3197ca62c732b4310953",
+      "files": [
+        {
+          "path": "tqdm-4.70.0.dist-info/licenses/LICENCE",
+          "sha256": "fcff87c3a47ce8028a8512aa182d4fcf0ad1c90544ee75cf9b343684cac194de"
+        }
+      ],
+      "native_files": [],
+      "lock_sources": [
+        "legacy",
+        "issue_3_candidate"
+      ]
+    }
+  ]
+}
