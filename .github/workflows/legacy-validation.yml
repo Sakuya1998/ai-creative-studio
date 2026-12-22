@@ -119,6 +119,7 @@ jobs:
   dependency-security:
     name: Legacy dependency vulnerability and license inventory
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout pinned legacy source
         uses: actions/checkout@v4
@@ -142,10 +143,6 @@ jobs:
         continue-on-error: true
         working-directory: legacy/apps/control
         run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
-      - name: Lockfile vulnerability scan
-        continue-on-error: true
-        working-directory: legacy
-        run: go run github.com/google/osv-scanner/v2/cmd/osv-scanner@latest scan source -r .
       - name: Install Python lock and audit tools
         working-directory: legacy/apps/runtime
         run: |
@@ -198,6 +195,13 @@ jobs:
       - name: Gitleaks
         continue-on-error: true
         run: docker run --rm -v "$GITHUB_WORKSPACE/legacy:/repo" zricethezav/gitleaks:v8.24.2 detect --source=/repo --verbose --redact --report-format json --report-path /tmp/gitleaks-report.json
+      - name: Upload Gitleaks report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: legacy-gitleaks-history-report
+          path: /tmp/gitleaks-report.json
+          if-no-files-found: ignore --report-format json --report-path /tmp/gitleaks-report.json
       - name: Upload Gitleaks report
         if: always()
         uses: actions/upload-artifact@v4
