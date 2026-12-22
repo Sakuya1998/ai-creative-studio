@@ -30,7 +30,7 @@ Support AUTO and MANUAL modes. AUTO proposes assignments using brief, medium, ta
 
 ## Artifact polymorphism
 
-Use common Artifact and Artifact Version envelope plus typed content schemas for text, screenplay, image, audio, video, music project, and production data. Avoid a giant untyped JSON blob. Validate modality payload against versioned schemas.
+Use common Artifact and Artifact Version envelope plus typed content schemas for text, screenplay, image, audio, video, music project, and production data. Avoid a giant untyped JSON blob. Validate modality payload against versioned schemas. The [text creation scenarios](text-creation-scenarios.md) describe the initial text deliverables and their review targets.
 
 ## Aggregate ownership
 

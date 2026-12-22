@@ -52,19 +52,13 @@ docs/
 
 Directories will be introduced when they contain owned code or documentation; this tree is a target layout, not a mandate to create empty directories.
 
-## First validated scenario
+## Planned text creation scenarios
 
-The first end-to-end product scenario is **novel-to-screenplay adaptation**:
+M5 starts with original novels, screenplays, articles and columns, and brand copy. A creator selects a template and starts with a brief. Later M5 scenarios cover narrative nonfiction, teaching materials, speeches and spoken scripts, poetry and lyrics, and interactive narratives. Each scenario has its own deliverable, review criteria and revision targets.
 
-1. Import and segment a source work with provenance.
-2. Extract characters, relationships, events, timeline, world rules, themes, and foreshadowing into a reviewable Story Bible.
-3. Create an adaptation brief and policy (STRICT, BALANCED, or CREATIVE).
-4. Build series/episode/scene breakdowns.
-5. Generate scenes with source mappings.
-6. Review source fidelity, continuity, dramatic quality, and production feasibility.
-7. Apply targeted feedback and create new artifact versions/attempts without destroying history.
+Novel-to-screenplay adaptation is a separate end-to-end scenario. It starts from a selected source work and validates segmentation, adaptation policy, Story Bible retrieval, scene-level source mapping and targeted revision. All text scenarios share the workspace, workflow execution, review and artifact history.
 
-Text-first delivery validates the domain before image, audio, music, and video expansion.
+M6 adds independent comics, audio programs, music and screen production using shared image, audio and video capabilities. See the [text creation scenarios](docs/domain/text-creation-scenarios.md) for the planned M5 scope and acceptance criteria.
 
 ## Architecture documents
 
@@ -104,7 +98,7 @@ Text-first delivery validates the domain before image, audio, music, and video e
 | M2 | Creative core | Not started |
 | M3 | Agent Engine | Not started |
 | M4 | Workflow Engine | Not started |
-| M5 | Novel-to-screenplay scenario | Not started |
+| M5 | Text creation and adaptation | Planned |
 | M6 | Multimodal expansion | Not started |
 
 ## Core principles

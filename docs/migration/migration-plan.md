@@ -36,13 +36,13 @@ Build the Python package and runtime image on the target baseline. Add the Deep 
 
 Implement Go-owned Workflow and Job lifecycle, leases, heartbeats, fencing, retry, cancellation, deadlines and human review gates.
 
-### M5 — Novel-to-Screenplay
+### M5 — Text Creation and Adaptation
 
-Deliver the first vertical slice with source provenance, Story Bible retrieval, adaptation policy, scene generation and targeted revision.
+Build the shared workspace and versioned [text scenario templates](../domain/text-creation-scenarios.md) on the target Creative Core, Agent Engine and Workflow Engine. Validate independent creation from a brief. Validate adaptation with source provenance, Story Bible retrieval, adaptation policy, scene generation and targeted revision.
 
 ### M6 — Multimodal Expansion
 
-Introduce image, audio, music and video capabilities after the text vertical slice is stable.
+Build independent comics, audio programs, music and short film workflows using governed image, audio, music and video capabilities. Start integrations once the required Workflow, Artifact, Asset, Feedback and Provider Task paths are stable.
 
 ## Component reuse gates
 
@@ -72,7 +72,7 @@ Create the target database schema with clean Go-owned migrations. Any legacy dat
 | Provider governance / usage | Go Provider Governance | Go owns task lifecycle, quota and cost records |
 | Memory | Go Memory + Retrieval, Python adapter | Redesign scopes, provenance and embedding metadata |
 | Workspace / artifact access | Go Workspace API + object storage | Go controls authorization; Python gets restricted backend |
-| Media/video pipeline | Capability/provider adapters | Defer until text vertical slice |
+| Media/video pipeline | Capability/provider adapters | Rebuild for governed multimodal workflows |
 | Legacy SQL migration chain | None as target baseline | Create clean Go-owned migrations |
 | CI/CD, Docker, Compose, scripts | Root tooling | Rebuild and verify from clean checkout |
 
