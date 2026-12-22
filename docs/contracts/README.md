@@ -11,6 +11,11 @@
 - [Contract Versioning](contract-versioning.md)
 - [Agent Runtime Overview](agent-runtime-contracts.md)
 
+## M0.3 implementation increments
+
+- [M0.3.5 Event Typed Models and Contract Drift Detection](m0.3.5-event-typed-models.md)
+- [M0.3.6 Event Ingestion Reliability](m0.3.6-event-ingestion-reliability.md)
+
 ## Executable schemas
 
-JSON Schema and shared fixtures will live under `packages/contracts/`. They are the machine-readable source of truth once added; prose documents explain semantics and rationale. Go and Python validators must consume the same schema/fixture set.
+JSON Schema and shared fixtures live under `packages/contracts/`. They are the machine-readable source of truth; prose documents explain semantics and rationale. Go and Python validators consume the same schema/fixture set.
