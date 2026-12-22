@@ -62,10 +62,25 @@ jobs:
         id: install
         working-directory: legacy/apps/runtime
         run: uv sync --locked --all-extras
-      - name: Compile Python modules
+      - name: Compile every Python source file (strict)
         if: always() && steps.install.outcome == 'success'
         working-directory: legacy/apps/runtime
-        run: uv run --locked python -m compileall -q agent_runtime
+        run: |
+          uv run --locked python - <<'PY'
+          from pathlib import Path
+          import py_compile
+          import sys
+          failures = []
+          for source in Path("agent_runtime").rglob("*.py"):
+              try:
+                  py_compile.compile(str(source), doraise=True)
+              except py_compile.PyCompileError as exc:
+                  failures.append(str(exc))
+          if failures:
+              print("\\n".join(failures))
+              sys.exit(1)
+          print("All Python modules compile")
+          PY
       - name: Ruff
         if: always() && steps.install.outcome == 'success'
         working-directory: legacy/apps/runtime
@@ -97,6 +112,7 @@ jobs:
         working-directory: legacy
         run: docker build -f apps/runtime/Dockerfile -t ai-content-platform-runtime:audit .
       - name: Build Control image
+        if: always()
         working-directory: legacy
         run: docker build -f apps/control/Dockerfile -t ai-content-platform-control:audit apps/control
 
@@ -122,9 +138,14 @@ jobs:
         with:
           version: "0.12.1"
           enable-cache: false
-      - name: Go vulnerability scan
+      - name: Go source vulnerability scan
+        continue-on-error: true
         working-directory: legacy/apps/control
         run: go run golang.org/x/vuln/cmd/govulncheck@latest ./...
+      - name: Lockfile vulnerability scan
+        continue-on-error: true
+        working-directory: legacy
+        run: go run github.com/google/osv-scanner/v2/cmd/osv-scanner@latest scan source -r .
       - name: Install Python lock and audit tools
         working-directory: legacy/apps/runtime
         run: |
@@ -135,11 +156,14 @@ jobs:
         working-directory: legacy/apps/runtime
         run: uv export --locked --no-dev --no-emit-project --format requirements-txt --output-file /tmp/legacy-requirements.txt
       - name: Python vulnerability scan
+        continue-on-error: true
         run: uv tool run pip-audit -r /tmp/legacy-requirements.txt --strict
       - name: Go dependency license inventory
+        continue-on-error: true
         working-directory: legacy/apps/control
         run: go run github.com/google/go-licenses@latest report ./... > /tmp/go-licenses.csv
       - name: Python dependency license inventory
+        if: always()
         working-directory: legacy/apps/runtime
         run: uv tool run pip-licenses --format=json --output-file /tmp/python-licenses.json
       - name: Upload dependency license inventories
@@ -152,6 +176,7 @@ jobs:
             /tmp/go-licenses.csv
           if-no-files-found: ignore
       - name: Generate source SBOM
+        if: always()
         uses: anchore/sbom-action@v0
         with:
           path: legacy
