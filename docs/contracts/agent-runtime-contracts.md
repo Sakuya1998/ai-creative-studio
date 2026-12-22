@@ -1,9 +1,10 @@
 # Agent Runtime Contracts
 
-Status: **M0.3 baseline; M0.3.1 event and M0.3.2 command conformance assets added**. Normative contracts:
+Status: **M0.3 baseline; M0.3.1 event, M0.3.2 command, and M0.3.3 cross-language model assets added**. Normative contracts:
 - [Agent Execution v1](agent-execution-v1.md)
 - [M0.3.1 Agent Execution Event Conformance](m0.3.1-agent-execution-conformance.md)
 - [M0.3.2 Agent Execution Command Conformance](m0.3.2-agent-command-conformance.md)
+- [M0.3.3 Cross-Language Models](m0.3.3-cross-language-models.md)
 - [Agent Session and Checkpoint v1](agent-session-checkpoint-v1.md)
 - [Workflow and Job v1](workflow-job-contract-v1.md)
 - [Tool, Workspace and Memory v1](tool-workspace-memory-v1.md)
@@ -15,7 +16,9 @@ Go owns business authorization, Workflow/Job state, scheduling, leases, heartbea
 
 ## Execution request
 
-Go sends an immutable, version-pinned `agent.execution.requested.v1` command. Its strict schema is `packages/contracts/jsonschema/agent.execution.requested.v1.schema.json`. The command contains execution/job/session identities, current fencing token, deadline, objective, typed input references, output schema, closed-world resolved Role/Skill/Tool grant/Prompt/Model policy references, scoped Memory/Workspace references and resource budgets. Large files are references. Provider secrets, bearer tokens and arbitrary endpoints are forbidden.
+Go sends an immutable, version-pinned `agent.execution.requested.v1` command. Its strict schema is `packages/contracts/jsonschema/agent.execution.requested.v1.schema.json`. Go and Python typed models are under `apps/control/internal/contracts` and `apps/agent-engine/src/agent_engine/contracts`. Both runtimes validate the same canonical schemas and shared fixtures.
+
+The command contains execution/job/session identities, current fencing token, deadline, objective, typed input references, output schema, closed-world resolved Role/Skill/Tool grant/Prompt/Model policy references, scoped Memory/Workspace references and resource budgets. Large files are references. Provider secrets, bearer tokens and arbitrary endpoints are forbidden.
 
 The manifest contains identifiers and declared operations, not credentials. Go re-authorizes every resource operation; a manifest grant is not a bearer credential.
 
