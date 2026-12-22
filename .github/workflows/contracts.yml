@@ -54,6 +54,9 @@ jobs:
         run: make validate-contracts
       - name: Validate internal OpenAPI
         run: make validate-openapi
+      - name: Build Go Control Plane
+        working-directory: apps/control
+        run: go build ./...
       - name: Run Go conformance tests
         run: make test-contracts-go
       - name: Verify Go module checksums
