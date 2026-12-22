@@ -87,8 +87,14 @@ jobs:
         if: always() && steps.install.outcome == 'success'
         working-directory: legacy/apps/runtime
         run: uv run --locked ruff check agent_runtime tests
-      - name: Pytest
+      - name: Collect Python tests
+        id: collect
         if: always() && steps.install.outcome == 'success'
+        continue-on-error: true
+        working-directory: legacy/apps/runtime
+        run: uv run --locked pytest --collect-only -q
+      - name: Pytest
+        if: always() && steps.collect.outcome == 'success'
         continue-on-error: true
         working-directory: legacy/apps/runtime
         run: uv run --locked pytest
@@ -120,6 +126,38 @@ jobs:
         continue-on-error: true
         working-directory: legacy
         run: docker build -f apps/control/Dockerfile -t ai-content-platform-control:audit apps/control
+
+  task-test-reuse-candidate:
+    name: Legacy Job regression test candidate
+    runs-on: ubuntu-latest
+    env:
+      GOWORK: "off"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: target
+          persist-credentials: false
+      - name: Checkout pinned legacy source
+        uses: actions/checkout@v4
+        with:
+          repository: Sakuya1998/ai-content-platform
+          ref: 8689bf262d59c743753af14175e40df5623dc258
+          path: legacy
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24.13"
+          cache: false
+      - name: Test and vet the isolated candidate in the target Go module
+        working-directory: target/apps/control
+        shell: bash
+        run: |
+          source_dir=../../../legacy/apps/control/internal/modules/task
+          mkdir legacy-task-candidate
+          cp "$source_dir/state.go" "$source_dir/state_test.go" legacy-task-candidate/
+          go test -mod=readonly -count=1 -v ./legacy-task-candidate
+          go vet -mod=readonly ./legacy-task-candidate
 
   dependency-security:
     name: Legacy dependency vulnerability and license inventory

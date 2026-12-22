@@ -51,8 +51,8 @@ Proceed with direct reuse and refactoring of eligible owner-owned assets under t
 For each candidate, record the pinned source revision and path, target path and owner, disposition, test evidence and rollback or replacement plan. Before porting it:
 
 1. Validate target contracts, ownership boundaries and authorization. Build from a clean target checkout and run the applicable tests. Rebuild or replace components with unresolved build or test failures.
-2. Review dependencies and security, including applicable vulnerability, secret and container checks. Remediate affected Python dependencies and re-audit the selected versions before reuse.
-3. Verify licenses, notices and redistribution rights for any third-party material or dependencies included in the selected component. Resolve inventory gaps that affect that component and record the evidence in the [Legacy Reuse License Record](legacy-reuse-license-record.md).
+2. Review dependencies and security, including applicable vulnerability, secret and container checks. Use the [legacy Python dependency candidate](legacy-python-dependencies/README.md) for disposition and scan evidence. Remediate affected Python dependencies and re-audit the selected versions before reuse.
+3. Verify licenses, notices and redistribution rights for any third-party material or dependencies included in the selected component or assets. Resolve inventory gaps that affect that component and record the evidence in the [Legacy Reuse License Record](legacy-reuse-license-record.md).
 
 Create the target database schema with clean Go-owned migrations. Any legacy data migration requires a separate mapping, dry run, reconciliation and rollback plan.
 

@@ -51,7 +51,7 @@ The target contract workflow used Go 1.24.13 and CPython 3.12.16. This evidence 
 | Runtime image | Failed: `apps/runtime/Dockerfile` is absent | Rebuild runtime image in target repository |
 | Control image | Failed: missing Go project/memory package | Do not port as a working service |
 | Go govulncheck | Completed with no reported Go vulnerability findings | Go dependency source scan did not report known vulnerabilities |
-| Python pip-audit | Found 18 advisory records across 6 packages | Upgrade affected packages before reusing those dependency versions; details in security review |
+| Python pip-audit | Found 18 advisory records across 6 packages | Candidate upgrades, exclusions and fresh audit are recorded in the [legacy Python dependency review](../migration/legacy-python-dependencies/README.md) |
 | Source SBOM | Generated successfully, CycloneDX JSON, 95,601 bytes | SBOM evidence retained as workflow artifact |
 | Gitleaks | Four historical generic-api-key matches, manually reviewed as sample/test placeholders | No live credential was confirmed; do not copy secrets or production .env files |
 | Dependency license inventory | Rerun produced 134 Python package entries and an empty Go inventory file | Complete the Go inventory and verify third-party licenses and notices for the components selected for reuse |
@@ -61,7 +61,7 @@ Python vulnerability findings:
 - `certifi 2026.7.22`: 2 records; fix 2026.10.18.
 - `langgraph-sdk 0.4.2`: 2 records; fixes 0.4.4 / 0.4.6.
 - `opentelemetry-api 1.44.0`: 2 records; fixes 1.45.1 / 1.45.2.
-- `orjson 3.12.0`: 6 records; pip-audit did not report a fix version.
+- `orjson 3.12.0`: 8 records; pip-audit did not report a fix version.
 - `setuptools 84.0.0`: 1 record; fix 84.1.0.
 
 These are 18 advisory records, not necessarily 18 distinct CVEs. Do not carry the vulnerable locked versions into the target dependency set without remediation and a fresh audit.
@@ -76,7 +76,7 @@ These are 18 advisory records, not necessarily 18 distinct CVEs. Do not carry th
 | Database-backed concurrent Inbox/Outbox and fencing tests | Deferred | Go Platform; M1 |
 | Hash-enforced Python package installation | Deferred hardening | Platform Engineering |
 | Third-party license inventory and notices for selected components | Open per-component gate | Platform Engineering. See the [legacy reuse license record](../migration/legacy-reuse-license-record.md). |
-| Python dependency vulnerability remediation | Open migration gate | Agent Engine / Platform Engineering |
+| Python dependency vulnerability remediation | Scoped candidate audited. Review and re-audit the dependency set selected for each component. | Agent Engine / Platform Engineering |
 
 ## 5. Formal M0 exit decision
 
