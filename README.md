@@ -4,7 +4,7 @@ An extensible AI creative platform for multi-agent collaboration, multimodal con
 
 **Architecture baseline:** Go control plane + Python Agent Engine (Deep Agents / LangGraph / LangChain).
 
-> Status: Architecture Foundation (M0). This repository currently defines the intended architecture and engineering boundaries; it is not yet a production-ready implementation.
+> **M0 Architecture Foundation was accepted on 2026-12-22.** M1 can start from the clean target baseline. Legacy reuse requires component-level validation under the migration plan. See the [M0 Acceptance Report](docs/development/m0-acceptance-report.md) and [Legacy Migration Plan](docs/migration/migration-plan.md).
 
 ## Product scope
 
@@ -17,7 +17,7 @@ The platform models professional identities (Roles), reusable methods (Skills), 
 - **Go Platform / Control Plane:** identity, tenancy, permissions, creative domain, workflow lifecycle, job scheduling, provider governance, memory and workspace APIs, artifact metadata, audit, quotas, and messaging.
 - **Python Agent Engine:** Deep Agents harness, LangGraph execution, planning, subagents, skill loading, model/tool adapters, streaming, and graph checkpoints.
 - **PostgreSQL:** business data owned by Go; Agent Engine checkpoints isolated by schema/database role.
-- **RocketMQ:** asynchronous command/event transport between the platform and Agent Engine.
+- **Messaging:** asynchronous commands and events between the platform and Agent Engine. RocketMQ is the preferred transport pending the M1 compatibility PoC.
 - **S3-compatible object storage (RustFS or managed S3):** durable assets and workspace objects; Go owns metadata and authorization.
 - **Web application:** creative workspace, project/team configuration, artifact review, feedback, and generation controls.
 
@@ -27,8 +27,8 @@ Go owns business execution lifecycle. Python owns the internal execution of an A
 
 ```text
 apps/
-  control/                 Go control plane (planned)
-  agent-engine/             Python Agent Engine (planned)
+  control/                 Go contract assets (control-plane service planned)
+  agent-engine/             Python contract assets (Agent Engine runtime planned)
   web/                      Web application (planned)
 packages/
   contracts/                Versioned API and event contracts
@@ -99,8 +99,8 @@ Text-first delivery validates the domain before image, audio, music, and video e
 
 | Milestone | Scope | Status |
 |---|---|---|
-| M0 | Architecture baseline, legacy audit and contract freeze | Architecture/contracts complete; formal exit blocked by legacy execution and code-reuse authorization gates |
-| M1 | Platform foundation | Not started |
+| M0 | Architecture baseline, legacy audit and contract freeze | [Accepted](docs/development/m0-acceptance-report.md) |
+| M1 | Platform foundation | Ready to start from the clean target baseline. RocketMQ implementation requires the [ADR-0004 PoC](docs/adr/ADR-0004-rocketmq.md). |
 | M2 | Creative core | Not started |
 | M3 | Agent Engine | Not started |
 | M4 | Workflow Engine | Not started |

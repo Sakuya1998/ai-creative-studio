@@ -14,7 +14,7 @@ Go owns Workflow Definition, Workflow Run, Work Item, Job, lease, heartbeat, fen
 
 Python owns the Agent Harness, LangGraph StateGraph execution, internal planning/subagents, interrupt/resume mechanics and Agent checkpoint payloads.
 
-Cross-boundary communication uses versioned RocketMQ commands/events and authenticated Go APIs for Tool, Workspace and Memory capabilities. The normative M0.3 schemas are under `docs/contracts/`.
+Cross-boundary communication uses versioned commands and events plus authenticated Go APIs for Tool, Workspace and Memory capabilities. RocketMQ remains the preferred transport pending the M1 PoC under [ADR-0004](ADR-0004-rocketmq.md). See the [M0.3 contract freeze](../contracts/m0.3-contract-freeze.md) for schemas and conformance evidence.
 
 ## Consequences
 

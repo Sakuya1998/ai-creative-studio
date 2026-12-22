@@ -8,7 +8,7 @@
 - Commit date: 2026-10-29
 - Complete tree: 623 blobs (189 Go control files, 242 Python runtime files, 43 migration assets; 52 Go test files and 114 Python test files).
 
-The audit is recorded in [M0.2 Audit Report](m0.2-audit-report.md). This is source inspection, not a claim that the legacy project builds: Go tests, Python compile/lint/tests and container builds were not executed in a local checkout.
+The M0.2 audit combines source inspection and hosted checks of the exact pinned commit. Python 3.14.11 compilation and lint passed. Go tests and vet, Python pytest collection and both image builds failed. See the [M0.2 Audit Report](m0.2-audit-report.md) and [pinned legacy validation run](https://github.com/Sakuya1998/ai-creative-studio/actions/runs/50961830070).
 
 ## Executive assessment
 
@@ -18,7 +18,7 @@ Rebuild the Python Agent Engine boundary, Go-owned Job lifecycle, checkpoint/ses
 
 ## Verified blockers at the pinned SHA
 
-1. Python `execution/worker.py` contains invalid exception-handler syntax.
+1. The Go control plane imports the absent `internal/modules/project/memory` package.
 2. Multiple novel modules import `workflows/novel/memory/*`, but the complete pinned tree contains no such package.
 3. CI runs root-level uv commands although the Python project and lockfile live under `apps/runtime/`; CI references a runtime Dockerfile that is absent from the pinned tree.
 4. Deployment validation references root Docker/Compose paths that do not match tracked `infra/docker/` files.
@@ -47,4 +47,4 @@ Rebuild the Python Agent Engine boundary, Go-owned Job lifecycle, checkpoint/ses
 
 ## Decision
 
-M0.2 repository-level architecture audit, API/schema mapping and static security/license review are complete. Local execution validation, clean-checkout build certification, automated security/dependency scans and source-license confirmation remain explicit gates before code migration. See the [detailed API/schema mapping](m0.2-detailed-contract-mapping.md), [security/license review](m0.2-security-license-review.md) and [audit report](m0.2-audit-report.md).
+M0.2 is complete. The owner authorized reuse of eligible assets. Build and test failures, dependency remediation and third-party license review are tracked per component in the migration plan. M1 can start from the clean target baseline. See the [M0 Acceptance Report](../development/m0-acceptance-report.md) and [component reuse gates](migration-plan.md#component-reuse-gates).
