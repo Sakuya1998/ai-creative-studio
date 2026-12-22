@@ -1,11 +1,12 @@
 # Agent Runtime Contracts
 
-Status: **M0.3 baseline; M0.3.1 event, M0.3.2 command, and M0.3.3 cross-language model assets added**. Normative contracts:
+Status: **M0.3 baseline; M0.3.1 event, M0.3.2 command, M0.3.3 cross-language models, and M0.3.4 session/checkpoint conformance assets added**. Normative contracts:
 - [Agent Execution v1](agent-execution-v1.md)
 - [M0.3.1 Agent Execution Event Conformance](m0.3.1-agent-execution-conformance.md)
 - [M0.3.2 Agent Execution Command Conformance](m0.3.2-agent-command-conformance.md)
 - [M0.3.3 Cross-Language Models](m0.3.3-cross-language-models.md)
 - [Agent Session and Checkpoint v1](agent-session-checkpoint-v1.md)
+- [M0.3.4 Session/Checkpoint Conformance](m0.3.4-session-checkpoint-conformance.md)
 - [Workflow and Job v1](workflow-job-contract-v1.md)
 - [Tool, Workspace and Memory v1](tool-workspace-memory-v1.md)
 - [Cross-Service Contract Versioning](contract-versioning.md)
@@ -24,9 +25,13 @@ The manifest contains identifiers and declared operations, not credentials. Go r
 
 ## Runtime events
 
-Python emits started, progressed, input_required, artifact_proposed, succeeded, failed and cancelled events. Every event carries execution/job/lease/fencing/session identity and a monotonically increasing event_sequence. The JSON Schema enforces event-specific required fields and rejects unknown payload fields. Go validates current lease, fencing, aggregate version and resource scope before applying business transitions.
+Python emits started, progressed, input_required, artifact_proposed, succeeded, failed and cancelled events. Every event carries execution/job/lease/fencing/session identity and a monotonically increasing event_sequence. Go validates current lease, fencing, aggregate version and resource scope before applying business transitions.
 
 An Artifact proposal is not a persisted Artifact until Go validates and records it. Progress events do not directly change Job status.
+
+## Session and checkpoint
+
+Go owns Agent Session business state and revision. Python owns graph checkpoint payloads. The canonical checkpoint metadata schema is `packages/contracts/jsonschema/agent.session.checkpoint.v1.schema.json`; both language models and tests consume its fixtures. LangGraph `thread_id` MUST equal stable `agent_session_id`. Checkpoint writes require current Go-issued execution authorization and matching fencing token/session revision. A stale worker must stop writes; it cannot update Go business state or self-issue a lease.
 
 ## Human interrupt and resume
 

@@ -32,6 +32,7 @@ def main() -> int:
     checks = [
         ("agent.execution.requested.v1.schema.json", FIXTURES / "agent.execution.requested.v1"),
         ("agent.execution.event.v1.schema.json", FIXTURES / "agent.execution.event.v1"),
+        ("agent.session.checkpoint.v1.schema.json", FIXTURES / "agent.session.checkpoint.v1"),
     ]
     count = 0
     failures: list[str] = []
@@ -52,12 +53,16 @@ def main() -> int:
 
         for path in sorted(fixture_dir.glob("invalid-*.json")):
             errors = list(check.iter_errors(load(path)))
-            if not errors:
+            if path.name == "invalid-thread-mismatch.json":
+                if errors:
+                    failures.append(f"{path.relative_to(ROOT)}: schema must leave cross-field identity to typed validation")
+                else:
+                    count += 1
+            elif not errors:
                 failures.append(f"{path.relative_to(ROOT)}: invalid fixture was unexpectedly accepted")
             else:
                 count += 1
 
-    # Mutation-based negative checks protect important event invariants even if fixtures change.
     event_check = validators["agent.execution.event.v1.schema.json"]
     valid_event = load(FIXTURES / "agent.execution.event.v1" / "valid-progressed.json")
     for label, mutate in [

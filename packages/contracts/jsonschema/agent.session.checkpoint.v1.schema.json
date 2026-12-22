@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-creative-studio.local/contracts/agent.session.checkpoint.v1.schema.json",
+  "title": "Agent Session Checkpoint Metadata v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tenant_id","workspace_id","project_id","agent_id","agent_assignment_id","agent_definition_version_id","agent_session_id","thread_id","checkpoint_ns","checkpoint_id","source_workflow_run_id","source_work_item_id","source_job_id","execution_id","job_attempt","fencing_token","session_revision","created_at","runtime_version","graph_version","state_schema_version"],
+  "properties": {
+    "tenant_id":{"type":"string","format":"uuid"},
+    "workspace_id":{"type":"string","format":"uuid"},
+    "project_id":{"type":["string","null"],"format":"uuid"},
+    "agent_id":{"type":"string","format":"uuid"},
+    "agent_assignment_id":{"type":"string","format":"uuid"},
+    "agent_definition_version_id":{"type":"string","format":"uuid"},
+    "agent_session_id":{"type":"string","format":"uuid"},
+    "thread_id":{"type":"string","format":"uuid"},
+    "checkpoint_ns":{"type":"string","minLength":1,"maxLength":512},
+    "checkpoint_id":{"type":"string","minLength":1,"maxLength":512},
+    "parent_checkpoint_id":{"type":["string","null"],"minLength":1,"maxLength":512},
+    "source_workflow_run_id":{"type":"string","format":"uuid"},
+    "source_work_item_id":{"type":"string","format":"uuid"},
+    "source_job_id":{"type":"string","format":"uuid"},
+    "execution_id":{"type":"string","format":"uuid"},
+    "job_attempt":{"type":"integer","minimum":1},
+    "fencing_token":{"type":"integer","minimum":1},
+    "session_revision":{"type":"integer","minimum":1},
+    "created_at":{"type":"string","format":"date-time"},
+    "runtime_version":{"type":"string","minLength":1,"maxLength":128},
+    "graph_version":{"type":"string","minLength":1,"maxLength":128},
+    "state_schema_version":{"type":"integer","minimum":1}
+  }
+}

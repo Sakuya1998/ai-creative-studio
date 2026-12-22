@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
+from agent_engine.contracts.checkpoint import SessionCheckpointMetadata
 from agent_engine.contracts.models import AgentExecutionMessage, MessageEnvelope
 from agent_engine.contracts.validation import validate_message
 
@@ -38,3 +39,28 @@ def test_valid_events_match_schema_and_envelope_model(path: Path) -> None:
     message = json.loads(path.read_text(encoding="utf-8"))
     validate_message(message, "agent.execution.event.v1.schema.json")
     MessageEnvelope.model_validate(message)
+
+
+CHECKPOINT_SCHEMA = "agent.session.checkpoint.v1.schema.json"
+CHECKPOINT_FIXTURES = FIXTURES / "agent.session.checkpoint.v1"
+
+
+@pytest.mark.parametrize("path", sorted(CHECKPOINT_FIXTURES.glob("valid-*.json")))
+def test_valid_checkpoint_metadata_matches_schema_and_model(path: Path) -> None:
+    metadata = json.loads(path.read_text(encoding="utf-8"))
+    validate_message(metadata, CHECKPOINT_SCHEMA)
+    SessionCheckpointMetadata.model_validate(metadata)
+
+
+@pytest.mark.parametrize("path", sorted(CHECKPOINT_FIXTURES.glob("invalid-*.json")))
+def test_invalid_checkpoint_metadata_is_rejected(path: Path) -> None:
+    metadata = json.loads(path.read_text(encoding="utf-8"))
+    if path.name == "invalid-thread-mismatch.json":
+        validate_message(metadata, CHECKPOINT_SCHEMA)
+        with pytest.raises(ValidationError):
+            SessionCheckpointMetadata.model_validate(metadata)
+    else:
+        with pytest.raises(Exception):
+            validate_message(metadata, CHECKPOINT_SCHEMA)
+        with pytest.raises(ValidationError):
+            SessionCheckpointMetadata.model_validate(metadata)

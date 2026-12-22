@@ -1,6 +1,6 @@
 # Agent Session and Checkpoint Contract v1
 
-Status: **M0.3 frozen baseline**.
+Status: **M0.3 frozen baseline; checkpoint metadata conformance added in M0.3.4**. See [M0.3.4 Session/Checkpoint Conformance](m0.3.4-session-checkpoint-conformance.md) and the canonical schema `packages/contracts/jsonschema/agent.session.checkpoint.v1.schema.json`.
 
 ## 1. Separate identities
 
@@ -37,7 +37,7 @@ Every checkpoint write is associated with:
 - job_attempt, fencing_token, session_revision
 - created_at, runtime_version, graph_version, state_schema_version
 
-The LangGraph checkpointer may use its native tables, but an adapter-owned metadata/index table or equivalent must retain the scope and execution provenance needed for authorization, cleanup and debugging.
+The canonical metadata record is validated by `agent.session.checkpoint.v1.schema.json` and shared Go/Python typed models. The schema validates field shape; adapters additionally enforce `thread_id == agent_session_id` and authorize the current execution grant/fencing/session revision against Go state.
 
 ## 4. Write authorization and fencing
 
