@@ -116,6 +116,8 @@ class AgentExecutionRequest(StrictModel):
             raise ValueError("new execution must have resume=null")
         if self.execution_mode == "resume" and self.resume is None:
             raise ValueError("resume execution requires resume details")
+        if self.resume is not None and self.resume.expected_session_revision != self.session_revision:
+            raise ValueError("resume expected_session_revision must equal session_revision")
         return self
 
 

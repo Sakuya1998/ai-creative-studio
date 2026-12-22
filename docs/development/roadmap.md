@@ -28,12 +28,11 @@ Completed increments:
 - M0.3.7 durable Inbox/Outbox persistence contract and PostgreSQL ownership ADR.
 - M0.3.8 Tool/Workspace/Memory OpenAPI 3.1, scoped security context, error model and request-context fixtures.
 - M0.3.9 RocketMQ logical topics, tags, consumer groups, message groups, retry/DLQ/replay semantics and ADR-0004 deferral.
+- M0.3.10 shared Go/Python semantic scenarios for resume, cancellation, stale fencing, artifact proposal and duplicate delivery.
 
 Remaining M0.3 work:
-- Semantic contract drift detection and executable state-transition/concurrency test matrix.
-- End-to-end contract scenarios for resume, cancellation, stale fencing, artifact proposal and duplicate delivery.
 - Reproducible dependency lockfiles and hosted CI verification.
-- RocketMQ compatibility PoC is an explicit M1 prerequisite, not an M0 claim.
+- Database-backed concurrent delivery/fencing and RocketMQ compatibility PoCs are explicit M1 prerequisites, not M0 claims.
 
 ### M0 exit criteria
 

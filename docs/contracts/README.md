@@ -18,7 +18,8 @@
 - [M0.3.7 Transactional Inbox / Outbox Persistence Contract](m0.3.7-inbox-outbox-persistence.md)
 - [M0.3.8 Tool / Workspace / Memory OpenAPI and Security Conformance](m0.3.8-internal-api-openapi.md)
 - [M0.3.9 RocketMQ Topology and Operations](m0.3.9-rocketmq-topology-and-operations.md)
+- [M0.3.10 Cross-Language Semantic Conformance](m0.3.10-cross-language-semantic-conformance.md)
 
 ## Executable schemas and API specifications
 
-JSON Schema and shared fixtures live under packages/contracts/; internal HTTP APIs are specified by [OpenAPI 3.1](../../packages/contracts/openapi/control-plane-internal-v1.yaml). They are machine-readable sources of truth; prose documents explain semantics and rationale. Go and Python validators consume the shared schema/fixture set. OpenAPI linting is a separate validation gate.
+JSON Schema and shared fixtures live under packages/contracts/; internal HTTP APIs are specified by [OpenAPI 3.1](../../packages/contracts/openapi/control-plane-internal-v1.yaml). Shared semantic scenarios are consumed by both Go and Python test suites. They are machine-readable sources of truth; prose documents explain semantics and rationale.
